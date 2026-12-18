@@ -24,6 +24,12 @@
 | [0019](0019-tag-concept-per-stock.md) | 여러 축에 붙은 같은 값은 지우지 않고, 종목당 한 개념으로 센다 | 승인 | StocksTag |
 | [0020](0020-tag-relations.md) | 태그 관계는 종류(is_a)와 원료(made_from)로 나눠 저장하고, 전파 규칙은 매칭 때 정한다 | 승인 | StocksTag |
 | [0021](0021-tag-stoplist-and-idf.md) | 정보 없는 태그는 적재하지 않고, 흔한 태그는 남기되 매칭에서 낮춘다 | 승인 | StocksTag |
+| [0022](0022-cloud-gcp-trial.md) | 운영 서버는 GCP 무료 체험 크레딧으로 띄운다 | 승인 | Infra |
+| [0023](0023-two-nodes-core-batch.md) | 서버를 실시간(core)과 배치 · AI(batch) 두 대로 나눈다 | 승인 | Infra |
+| [0024](0024-k3s-helm.md) | 운영 배포는 k3s와 Helm으로 한다 | 승인 | Infra, lattae-alert |
+| [0025](0025-terraform-remote-state-tailscale.md) | 인프라는 Terraform으로 만들고, state는 GCS에, 접속은 Tailscale로 한다 | 승인 | Infra |
+| [0026](0026-feed-content-bucket.md) | 피드 콘텐츠는 비공개 버킷에 두고 클러스터의 feed-media가 서비스한다 | 승인 | Infra, lattae-app, lattae-feed |
+| [0027](0027-llm-on-batch-cpu.md) | 원인 설명 LLM은 batch 노드의 CPU에서 돌린다 | 승인 | Infra, lattae-alert |
 
 ## 새 ADR 쓰는 법
 
