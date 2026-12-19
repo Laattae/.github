@@ -31,6 +31,7 @@
 | [0026](0026-feed-content-bucket.md) | 피드 콘텐츠는 비공개 버킷에 두고 클러스터의 feed-media가 서비스한다 | 승인 | Infra, lattae-app, lattae-feed |
 | [0027](0027-llm-on-batch-cpu.md) | 원인 설명 LLM은 batch 노드의 CPU에서 돌린다 | 승인 | Infra, lattae-alert |
 | [0028](0028-stock-master-stockstag.md) | 종목 마스터는 StocksTag 하나로 하고, 알림 감시 종목도 여기에 둔다 | 승인 | StocksTag, lattae-api, lattae-app, lattae-alert |
+| [0029](0029-mlflow-cause-profiles.md) | 원인 설명 모델 · 프롬프트는 MLflow 프롬프트 레지스트리 별칭으로 바꾼다 | 승인 | lattae-alert, Infra |
 
 ## 새 ADR 쓰는 법
 
