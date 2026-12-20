@@ -34,7 +34,11 @@
 | [0029](0029-mlflow-cause-profiles.md) | 원인 설명 모델 · 프롬프트는 MLflow 프롬프트 레지스트리 별칭으로 바꾼다 | 승인 | lattae-alert, Infra |
 | [0030](0030-build-artifact-disk-budget.md) | 빌드 부산물은 배포마다 정리하고 core 디스크에 상한을 둔다 | 승인 | Infra |
 | [0031](0031-ops-consoles-tailnet-only.md) | 관리 화면은 tailnet 전용 주소로 열고, 어드민에는 바로가기만 둔다 | 승인 | Infra, lattae-admin |
-| [0032](0032-deploy-pipeline-pitfalls.md) | 서버 배포의 세 가지 함정: 스크립트 적용 시점, 서버 체크아웃 직접 수정, PVC에 남는 상태 파일 | 승인 | Infra |
+| [0032](0032-deploy-pipeline-pitfalls.md) | 서버 배포의 함정: 스크립트 적용 시점, 서버 체크아웃 직접 수정, PVC에 남는 상태 파일, 배포 중 체크아웃 변경 | 승인 | Infra |
+| [0033](0033-youtube-collection-and-thumbnail-proxy.md) | YouTube 숏폼은 승인 채널에서 모으고 사람이 검수하며, 썸네일은 서버가 대신 전달한다 | 승인 | lattae-api, lattae-app, lattae-admin |
+| [0034](0034-deploy-stage-timings.md) | 배포는 단계별 소요 시간을 lattae-api에 기록하고 어드민 배포 탭에서 본다 | 승인 | Infra, lattae-api, lattae-admin |
+| [0035](0035-app-update-keeps-sw-registration.md) | 앱 업데이트 버튼은 서비스 워커 등록을 해제하지 않는다 | 승인 | lattae-app |
+| [0036](0036-availability-during-deploy.md) | 배포 중 알림 설정 실패: 원인 후보와 대응 | 제안 | Infra, lattae-api, lattae-alert, lattae-app |
 
 ## 새 ADR 쓰는 법
 
