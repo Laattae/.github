@@ -33,6 +33,8 @@
 | [0028](0028-stock-master-stockstag.md) | 종목 마스터는 StocksTag 하나로 하고, 알림 감시 종목도 여기에 둔다 | 승인 | StocksTag, lattae-api, lattae-app, lattae-alert |
 | [0029](0029-mlflow-cause-profiles.md) | 원인 설명 모델 · 프롬프트는 MLflow 프롬프트 레지스트리 별칭으로 바꾼다 | 승인 | lattae-alert, Infra |
 | [0030](0030-build-artifact-disk-budget.md) | 빌드 부산물은 배포마다 정리하고 core 디스크에 상한을 둔다 | 승인 | Infra |
+| [0031](0031-ops-consoles-tailnet-only.md) | 관리 화면은 tailnet 전용 주소로 열고, 어드민에는 바로가기만 둔다 | 승인 | Infra, lattae-admin |
+| [0032](0032-deploy-pipeline-pitfalls.md) | 서버 배포의 세 가지 함정: 스크립트 적용 시점, 서버 체크아웃 직접 수정, PVC에 남는 상태 파일 | 승인 | Infra |
 
 ## 새 ADR 쓰는 법
 
