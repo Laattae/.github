@@ -32,6 +32,7 @@
 | [0027](0027-llm-on-batch-cpu.md) | 원인 설명 LLM은 batch 노드의 CPU에서 돌린다 | 승인 | Infra, lattae-alert |
 | [0028](0028-stock-master-stockstag.md) | 종목 마스터는 StocksTag 하나로 하고, 알림 감시 종목도 여기에 둔다 | 승인 | StocksTag, lattae-api, lattae-app, lattae-alert |
 | [0029](0029-mlflow-cause-profiles.md) | 원인 설명 모델 · 프롬프트는 MLflow 프롬프트 레지스트리 별칭으로 바꾼다 | 승인 | lattae-alert, Infra |
+| [0030](0030-build-artifact-disk-budget.md) | 빌드 부산물은 배포마다 정리하고 core 디스크에 상한을 둔다 | 승인 | Infra |
 
 ## 새 ADR 쓰는 법
 
