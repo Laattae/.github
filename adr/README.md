@@ -47,9 +47,10 @@
 | [0039](0039-build-images-in-github-actions.md) | 운영 이미지는 GitHub Actions에서 빌드해 Artifact Registry에 올린다 | 승인 | Infra |
 | [0040](0040-app-theme-status-and-feed-cache.md) | 홈 관심 테마 현황은 시장 공통 API로 받고, 피드 그리드는 메모리 캐시로 다시 그린다 | 승인 | lattae-alert, lattae-app |
 | [0041](0041-likely-reason-first-push-and-synthesis.md) | 첫 알림에 사전 정리한 유력한 이유를 싣고, 장중에는 여러 신호를 종합해 다듬는다 | 제안 | lattae-alert, lattae-collector, Infra |
-| [0042](0042-llamacpp-disk-streaming-background-model.md) | 백그라운드 판단은 llama.cpp로 큰 MoE 모델을 디스크에서 읽어 돌리고, 모델 선택은 MLflow 별칭으로 한다 | 제안 | lattae-alert, Infra |
+| [0042](0042-llamacpp-disk-streaming-background-model.md) | 백그라운드 판단은 llama.cpp로 큰 MoE 모델을 디스크에서 읽어 돌리고, 모델 선택은 MLflow 별칭으로 한다 | 대체됨(0050) | lattae-alert, Infra |
 | [0043](0043-faster-helm-rollout.md) | 배포 대기를 줄인다: 워커는 바로 끝나고, Airflow는 이미지가 바뀌어도 다시 뜨지 않는다 | 제안 | Infra, lattae-alert |
 | [0044](0044-nearest-and-final-inference.md) | 원인은 '최근접 추론 → 최종 추론' 두 단계로 말하고, 첫 알림에 바로 이유를 싣는다 | 제안 | lattae-alert, lattae-app |
+| [0050](0050-retire-llamacpp-challenger.md) | Qwen4(llama.cpp) challenger를 내리고 llama.cpp 서버를 끈다 | 채택 | MLflow, Infra |
 | [0045](0045-tick-source-kiwoom.md) | 실시간 체결 원천은 키움 REST · WebSocket이고, 시뮬레이터는 급변 신호만 지어낸다 | 승인 | lattae-alert, Infra |
 | [0046](0046-account-alert-inbox.md) | 앱 알림함은 계정의 보유 종목 · 알림 기준으로 서버가 걸러 보여 준다 | 승인 | lattae-api, lattae-alert, lattae-app |
 | [0047](0047-cause-confirmation-and-nightly-correction.md) | 원인 확정은 그 종목을 직접 다룬 자료로만 하고, 야간 재분석이 실시간 확정을 바로잡는다 | 승인 | lattae-alert |

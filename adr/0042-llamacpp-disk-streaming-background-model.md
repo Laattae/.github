@@ -1,6 +1,6 @@
 # 0042. 백그라운드 판단은 llama.cpp로 큰 MoE 모델을 디스크에서 읽어 돌리고, 모델 선택은 MLflow 별칭으로 한다
 
-- 상태: 제안(lattae-alert, Infra PR 리뷰 중)
+- 상태: 대체됨 → [0050](0050-retire-llamacpp-challenger.md)(12/21 야간 시험 결과로 challenger와 서버를 내림)
 - 날짜: 2026-12-21
 - 범위: lattae-alert(realtime), Infra(차트), MLflow 프롬프트 레지스트리
 - 관련: [0041](0041-likely-reason-first-push-and-synthesis.md)
