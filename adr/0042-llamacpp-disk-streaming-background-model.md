@@ -28,7 +28,9 @@
 
 ### 1. batch 노드에 llama.cpp 서버를 둔다 (Infra)
 - Deployment `llamacpp`, 이미지 `ghcr.io/ggml-org/llama.cpp:server-b13559`(CPU), OpenAI 호환 `/v1/chat/completions`.
-- 모델은 `unsloth/Qwen4-35B-A3B-GGUF:UD-Q3_K_XL`이다. 파일 두 개, 30.9GB이고, 16GB RAM 권장 양자화다. 서버가 처음 시작할 때 PVC에 받는다.
+- 모델은 `unsloth/Qwen4-35B-A3B-GGUF:UD-Q2_K_XL`이다. Qwen 원본을 Unsloth가 양자화만 한 GGUF로, 파일 두 개 27.7GB다. 서버가 처음 시작할 때 PVC에 받는다.
+  - 디스크 읽기가 병목이라 작은 양자화일수록 빠르다. Q2_K_XL은 전문가 가중치가 13.4GB(Q3_K_XL 16.4GB)이고, Unsloth 벤치 정확도는 원본 대비 -0.6(Q3_K_XL -1.3)으로 같은 수준이다.
+  - 그래도 느리면 `UD-IQ2_XXS`(9.5GB)로 내린다. 다만 원본과 첫 답 일치율이 84%로 떨어지고, 벤치가 영어 위주라 한국어 · JSON 답에서는 손실이 더 클 수 있다.
 - 옵션:
   - `--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU`: 디스크에서 필요한 부분만 읽는다.
   - `--reasoning off`: 생각 모드를 끈다.
@@ -36,7 +38,7 @@
 - **안전장치는 메모리 요청 = 상한(3Gi)이다.**
   - mmap한 가중치 페이지도 파드 cgroup에 잡힌다. 상한에 닿으면 커널은 이 파드의 페이지만 비우고 디스크에서 다시 읽는다.
   - 그래서 느려질 뿐 노드 메모리를 넘지 않는다. 12/21 사고는 이 상한이 없어서 났다.
-- readinessProbe를 두지 않는다. 첫 다운로드(약 31GB)를 helm `--wait`가 기다리다 배포를 실패시키지 않게 하기 위해서다. 서버가 준비되기 전의 호출은 재시도 뒤 "원인 미확인"으로 넘어간다.
+- readinessProbe를 두지 않는다. 첫 다운로드(약 28GB)를 helm `--wait`가 기다리다 배포를 실패시키지 않게 하기 위해서다. 서버가 준비되기 전의 호출은 재시도 뒤 "원인 미확인"으로 넘어간다.
 
 ### 2. 모델 이름으로 서버를 고르고, 모델은 MLflow 별칭이 정한다 (lattae-alert)
 - `llm_cause.call_llm`은 모델 이름이 `llamacpp/`로 시작하면 llama.cpp로 보낸다(예: `llamacpp/qwen4-35b-a3b`). 그 밖의 이름은 지금처럼 Ollama로 간다.
@@ -74,7 +76,7 @@
   - 16GB 노드에서 35B MoE 모델을 운영 서비스와 함께 돌릴 수 있다. 메모리 상한 덕분에 노드가 죽지 않는다.
   - 모델 교체와 되돌리기가 모두 MLflow 별칭 하나로 끝난다. 결과는 실험 기록으로 비교한다.
 - **비용**
-  - 디스크 약 31GB(batch 디스크 80GB 안)가 든다.
+  - 디스크 약 28GB(batch 디스크 80GB 안)가 든다.
   - CPU 2코어를 Ollama와 나눠 쓴다.
   - 돈이 추가로 드는 곳은 없다.
 - **위험**
