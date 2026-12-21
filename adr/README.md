@@ -43,6 +43,7 @@
 | [0038](0038-cause-worker-decision-and-llm.md) | 장중 원인 확인은 뒤에서 한다: 판정 모델은 기록만, 확정은 검증을 통과한 Qwen만 | 승인 | lattae-alert, lattae-collector, Infra |
 | [0039](0039-build-images-in-github-actions.md) | 운영 이미지는 GitHub Actions에서 빌드해 Artifact Registry에 올린다 | 승인 | Infra |
 | [0040](0040-app-theme-status-and-feed-cache.md) | 홈 관심 테마 현황은 시장 공통 API로 받고, 피드 그리드는 메모리 캐시로 다시 그린다 | 승인 | lattae-alert, lattae-app |
+| [0041](0041-likely-reason-first-push-and-synthesis.md) | 첫 알림에 사전 정리한 유력한 이유를 싣고, 장중에는 여러 신호를 종합해 다듬는다 | 제안 | lattae-alert, lattae-collector, Infra |
 
 ## 새 ADR 쓰는 법
 
