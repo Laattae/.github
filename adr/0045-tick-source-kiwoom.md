@@ -1,4 +1,4 @@
-# 0041. 실시간 체결 원천은 키움 REST · WebSocket이고, 시뮬레이터는 급변 신호만 지어낸다
+# 0045. 실시간 체결 원천은 키움 REST · WebSocket이고, 시뮬레이터는 급변 신호만 지어낸다
 
 - 상태: 승인
 - 날짜: 2026-12-18
@@ -35,6 +35,6 @@
 ## 결과
 
 - 12/19 GCP에서 `trigger`로 SK하이닉스 +9%, 현대차 −7%를 넣어 급변 → 원인 → FCM 푸시 → 앱 알림함까지 확인했다(LAT-27).
-- 같은 시험에서 실시간 원인이 방향이 반대인 실제 기사를 골랐다. 실제 문서를 쓰니 원인 품질 문제가 처음 드러났다(→ [0043](0043-cause-confirmation-and-nightly-correction.md)).
-- 남은 일: 키움 앱 키에 core IP 등록, `TICK_SOURCE=kiwoom` 운영 확인. 감시 종목을 늘리면 구독 수도 함께 는다(→ [0044](0044-market-state-and-partial.md)).
+- 같은 시험에서 실시간 원인이 방향이 반대인 실제 기사를 골랐다. 실제 문서를 쓰니 원인 품질 문제가 처음 드러났다(→ [0047](0047-cause-confirmation-and-nightly-correction.md)).
+- 남은 일: 키움 앱 키에 core IP 등록, `TICK_SOURCE=kiwoom` 운영 확인. 감시 종목을 늘리면 구독 수도 함께 는다(→ [0048](0048-market-state-and-partial.md)).
 - [0012](0012-tick-source.md)는 이 ADR로 대체됐다.

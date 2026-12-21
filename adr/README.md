@@ -43,11 +43,11 @@
 | [0038](0038-cause-worker-decision-and-llm.md) | 장중 원인 확인은 뒤에서 한다: 판정 모델은 기록만, 확정은 검증을 통과한 Qwen만 | 승인 | lattae-alert, lattae-collector, Infra |
 | [0039](0039-build-images-in-github-actions.md) | 운영 이미지는 GitHub Actions에서 빌드해 Artifact Registry에 올린다 | 승인 | Infra |
 | [0040](0040-app-theme-status-and-feed-cache.md) | 홈 관심 테마 현황은 시장 공통 API로 받고, 피드 그리드는 메모리 캐시로 다시 그린다 | 승인 | lattae-alert, lattae-app |
-| [0041](0041-tick-source-kiwoom.md) | 실시간 체결 원천은 키움 REST · WebSocket이고, 시뮬레이터는 급변 신호만 지어낸다 | 승인 | lattae-alert, Infra |
-| [0042](0042-account-alert-inbox.md) | 앱 알림함은 계정의 보유 종목 · 알림 기준으로 서버가 걸러 보여 준다 | 승인 | lattae-api, lattae-alert, lattae-app |
-| [0043](0043-cause-confirmation-and-nightly-correction.md) | 원인 확정은 그 종목을 직접 다룬 자료로만 하고, 야간 재분석이 실시간 확정을 바로잡는다 | 승인 | lattae-alert |
-| [0044](0044-market-state-and-partial.md) | 업종 · 테마 동반 등락을 계속 계산하고, 직접 자료 없이 동반이면 "범위만 확인"으로 말한다 | 승인 | lattae-alert, Infra, StocksTag |
-| [0045](0045-template-first-llm-async.md) | 첫 알림 문장은 템플릿으로 만들고, LLM은 비동기 일만 맡는다 | 제안 | lattae-alert |
+| [0045](0045-tick-source-kiwoom.md) | 실시간 체결 원천은 키움 REST · WebSocket이고, 시뮬레이터는 급변 신호만 지어낸다 | 승인 | lattae-alert, Infra |
+| [0046](0046-account-alert-inbox.md) | 앱 알림함은 계정의 보유 종목 · 알림 기준으로 서버가 걸러 보여 준다 | 승인 | lattae-api, lattae-alert, lattae-app |
+| [0047](0047-cause-confirmation-and-nightly-correction.md) | 원인 확정은 그 종목을 직접 다룬 자료로만 하고, 야간 재분석이 실시간 확정을 바로잡는다 | 승인 | lattae-alert |
+| [0048](0048-market-state-and-partial.md) | 업종 · 테마 동반 등락을 계속 계산하고, 직접 자료 없이 동반이면 "범위만 확인"으로 말한다 | 승인 | lattae-alert, Infra, StocksTag |
+| [0049](0049-template-first-llm-async.md) | 첫 알림 문장은 템플릿으로 만들고, LLM은 비동기 일만 맡는다 | 제안 | lattae-alert |
 
 ## 새 ADR 쓰는 법
 
