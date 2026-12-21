@@ -46,6 +46,7 @@
 | [0041](0041-likely-reason-first-push-and-synthesis.md) | 첫 알림에 사전 정리한 유력한 이유를 싣고, 장중에는 여러 신호를 종합해 다듬는다 | 제안 | lattae-alert, lattae-collector, Infra |
 | [0042](0042-llamacpp-disk-streaming-background-model.md) | 백그라운드 판단은 llama.cpp로 큰 MoE 모델을 디스크에서 읽어 돌리고, 모델 선택은 MLflow 별칭으로 한다 | 제안 | lattae-alert, Infra |
 | [0043](0043-faster-helm-rollout.md) | 배포 대기를 줄인다: 워커는 바로 끝나고, Airflow는 이미지가 바뀌어도 다시 뜨지 않는다 | 제안 | Infra, lattae-alert |
+| [0044](0044-nearest-and-final-inference.md) | 원인은 '최근접 추론 → 최종 추론' 두 단계로 말하고, 첫 알림에 바로 이유를 싣는다 | 제안 | lattae-alert, lattae-app |
 
 ## 새 ADR 쓰는 법
 
