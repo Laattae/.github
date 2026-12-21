@@ -39,7 +39,7 @@
 | [0034](0034-deploy-stage-timings.md) | 배포는 단계별 소요 시간을 lattae-api에 기록하고 어드민 배포 탭에서 본다 | 승인 | Infra, lattae-api, lattae-admin |
 | [0035](0035-app-update-keeps-sw-registration.md) | 앱 업데이트 버튼은 서비스 워커 등록을 해제하지 않는다 | 승인 | lattae-app |
 | [0036](0036-availability-during-deploy.md) | 배포 중 알림 설정 실패: 원인 후보와 대응 | 제안 | Infra, lattae-api, lattae-alert, lattae-app |
-| [0037](0037-build-images-in-github-actions.md) | 운영 이미지는 GitHub Actions에서 빌드해 Artifact Registry에 올린다 | 제안 | Infra |
+| [0037](0037-build-images-in-github-actions.md) | 운영 이미지는 GitHub Actions에서 빌드해 Artifact Registry에 올린다 | 승인 | Infra |
 | [0037](0037-server-side-recommendation.md) | 서버 사이드 추천은 학습·서빙·평가를 한 서비스에 두고, 랭킹은 v2에서 v3로 A/B로 바꾼다 | 제안 | lattae-recommend, lattae-api, lattae-app |
 
 ## 새 ADR 쓰는 법
