@@ -22,6 +22,34 @@
 | [0014](0014-grounded-feed-visuals.md) | 피드 씬의 핵심 정보를 자료 이미지와 설명 그래픽으로 전달한다 | 폐기 (→ 0015) | lattae-feed |
 | [0015](0015-editorial-background-feed.md) | 전체 배경 이미지와 기사 핵심 자막 형식으로 피드를 개선한다 | 제안 | lattae-feed |
 | [0016](0016-feed-mlflow-lineage.md) | 피드 생성 시도를 MLflow 실행과 연결한다 | 제안 | lattae-feed |
+| [0017](0017-tag-dictionary-as-csv.md) | 종목 태그 사전은 CSV가 원본이고, 고칠 때는 후보 → 사람 승인을 거친다 | 승인 | StocksTag |
+| [0018](0018-tag-canonical-naming.md) | 태그 대표 표기는 뉴스에서 쓰는 말로 정한다 | 승인 | StocksTag |
+| [0019](0019-tag-concept-per-stock.md) | 여러 축에 붙은 같은 값은 지우지 않고, 종목당 한 개념으로 센다 | 승인 | StocksTag |
+| [0020](0020-tag-relations.md) | 태그 관계는 종류(is_a)와 원료(made_from)로 나눠 저장하고, 전파 규칙은 매칭 때 정한다 | 승인 | StocksTag |
+| [0021](0021-tag-stoplist-and-idf.md) | 정보 없는 태그는 적재하지 않고, 흔한 태그는 남기되 매칭에서 낮춘다 | 승인 | StocksTag |
+| [0022](0022-cloud-gcp-trial.md) | 운영 서버는 GCP 무료 체험 크레딧으로 띄운다 | 승인 | Infra |
+| [0023](0023-two-nodes-core-batch.md) | 서버를 실시간(core)과 배치 · AI(batch) 두 대로 나눈다 | 승인 | Infra |
+| [0024](0024-k3s-helm.md) | 운영 배포는 k3s와 Helm으로 한다 | 승인 | Infra, lattae-alert |
+| [0025](0025-terraform-remote-state-tailscale.md) | 인프라는 Terraform으로 만들고, state는 GCS에, 접속은 Tailscale로 한다 | 승인 | Infra |
+| [0026](0026-feed-content-bucket.md) | 피드 콘텐츠는 비공개 버킷에 두고 클러스터의 feed-media가 서비스한다 | 승인 | Infra, lattae-app, lattae-feed |
+| [0027](0027-llm-on-batch-cpu.md) | 원인 설명 LLM은 batch 노드의 CPU에서 돌린다 | 승인 | Infra, lattae-alert |
+| [0028](0028-stock-master-stockstag.md) | 종목 마스터는 StocksTag 하나로 하고, 알림 감시 종목도 여기에 둔다 | 승인 | StocksTag, lattae-api, lattae-app, lattae-alert |
+| [0029](0029-mlflow-cause-profiles.md) | 원인 설명 모델 · 프롬프트는 MLflow 프롬프트 레지스트리 별칭으로 바꾼다 | 승인 | lattae-alert, Infra |
+| [0030](0030-build-artifact-disk-budget.md) | 빌드 부산물은 배포마다 정리하고 core 디스크에 상한을 둔다 | 승인 | Infra |
+| [0031](0031-ops-consoles-tailnet-only.md) | 관리 화면은 tailnet 전용 주소로 열고, 어드민에는 바로가기만 둔다 | 승인 | Infra, lattae-admin |
+| [0032](0032-deploy-pipeline-pitfalls.md) | 서버 배포의 함정: 스크립트 적용 시점, 서버 체크아웃 직접 수정, PVC에 남는 상태 파일, 배포 중 체크아웃 변경 | 승인 | Infra |
+| [0033](0033-youtube-collection-and-thumbnail-proxy.md) | YouTube 숏폼은 승인 채널에서 모으고 사람이 검수하며, 썸네일은 서버가 대신 전달한다 | 승인 | lattae-api, lattae-app, lattae-admin |
+| [0034](0034-deploy-stage-timings.md) | 배포는 단계별 소요 시간을 lattae-api에 기록하고 어드민 배포 탭에서 본다 | 승인 | Infra, lattae-api, lattae-admin |
+| [0035](0035-app-update-keeps-sw-registration.md) | 앱 업데이트 버튼은 서비스 워커 등록을 해제하지 않는다 | 승인 | lattae-app |
+| [0036](0036-availability-during-deploy.md) | 배포 중 알림 설정 실패: 원인 후보와 대응 | 제안 | Infra, lattae-api, lattae-alert, lattae-app |
+| [0037](0037-server-side-recommendation.md) | 서버 사이드 추천은 학습·서빙·평가를 한 서비스에 두고, 랭킹은 v2에서 v3로 A/B로 바꾼다 | 제안 | lattae-recommend, lattae-api, lattae-app |
+| [0038](0038-cause-worker-decision-and-llm.md) | 장중 원인 확인은 뒤에서 한다: 판정 모델은 기록만, 확정은 검증을 통과한 Qwen만 | 승인 | lattae-alert, lattae-collector, Infra |
+| [0039](0039-build-images-in-github-actions.md) | 운영 이미지는 GitHub Actions에서 빌드해 Artifact Registry에 올린다 | 승인 | Infra |
+| [0040](0040-app-theme-status-and-feed-cache.md) | 홈 관심 테마 현황은 시장 공통 API로 받고, 피드 그리드는 메모리 캐시로 다시 그린다 | 승인 | lattae-alert, lattae-app |
+| [0041](0041-likely-reason-first-push-and-synthesis.md) | 첫 알림에 사전 정리한 유력한 이유를 싣고, 장중에는 여러 신호를 종합해 다듬는다 | 제안 | lattae-alert, lattae-collector, Infra |
+| [0042](0042-llamacpp-disk-streaming-background-model.md) | 백그라운드 판단은 llama.cpp로 큰 MoE 모델을 디스크에서 읽어 돌리고, 모델 선택은 MLflow 별칭으로 한다 | 제안 | lattae-alert, Infra |
+| [0043](0043-faster-helm-rollout.md) | 배포 대기를 줄인다: 워커는 바로 끝나고, Airflow는 이미지가 바뀌어도 다시 뜨지 않는다 | 제안 | Infra, lattae-alert |
+| [0044](0044-nearest-and-final-inference.md) | 원인은 '최근접 추론 → 최종 추론' 두 단계로 말하고, 첫 알림에 바로 이유를 싣는다 | 제안 | lattae-alert, lattae-app |
 
 ## 새 ADR 쓰는 법
 
