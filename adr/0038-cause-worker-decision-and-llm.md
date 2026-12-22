@@ -1,6 +1,6 @@
 # 0038. 장중 원인 확인은 뒤에서 한다: 판정 모델은 기록만, 확정은 검증을 통과한 Qwen만
 
-- 상태: 승인(lattae-alert#26, Infra#25 적용. lattae-collector#5 DART 원문은 리뷰 중)
+- 상태: 승인(lattae-alert#26, Infra#25, lattae-collector#5 적용). 장중 Qwen 확인은 [0053](0053-event-graph-for-cause.md)이 이어받음
 - 날짜: 2026-12-21
 - 범위: lattae-alert(realtime), lattae-collector, Infra(차트)
 
@@ -65,3 +65,9 @@
   - 실제 급변 라벨(`--live`)로 재현율 재기
   - Qwen 장중 확정 건수와 오확정을 야간 재분석 결과와 비교하기
   - 판정이 맞는다는 근거가 생기면 `decisionPick`, `decisionOrder`를 켜기
+
+## 이후 바뀐 것 (2026-12-23 확인)
+
+- 사건 그래프를 켜면서 `cause-worker`는 LLM을 부르지 않고 수급 근거만 붙인다. 판정 모델 기록과 Qwen 확정도 멈췄다. `eventGraph.enabled=false`면 이 ADR의 방식으로 돌아간다([0053](0053-event-graph-for-cause.md)).
+- **후보를 넓혔다**(lattae-alert#35). 같은 업종 · 테마 종목의 기사를 최대 3건 참고로 더한다. 하루 등락과 5분 변화가 모두 2% 미만이면 원인을 찾지 않는다.
+- **공시 원문은 12/22까지 받지 못했다.** 저장 메서드가 잘못된 클래스에 있어 매번 실패했고(lattae-collector#9), 고친 뒤에는 요청하지 않는 일상 공시가 앞자리를 차지했다(#11). 지금은 일상 공시를 고를 때부터 빼고 접수 당일 공시를 먼저 받는다. 밀린 공시는 공급계약 · 실적 · 증자만 원문 상한의 절반까지 받는다.

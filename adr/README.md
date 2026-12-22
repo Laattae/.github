@@ -17,7 +17,7 @@
 | [0009](0009-hankyung-in-collector.md) | 한국경제 RSS는 콜렉터에서 공식 원천과 함께 수집한다 | 승인 | lattae-collector |
 | [0010](0010-fcm-topic-push.md) | 푸시는 종목별 FCM 토픽으로 보내고, 키 없이도 끝까지 돌린다 | 승인 | lattae-alert, lattae-app |
 | [0011](0011-shared-config-repo.md) | 팀 공유 설정과 키는 비공개 environment 레포에 둔다 | 승인 | 전체 |
-| [0012](0012-tick-source.md) | 실시간 체결 원천: 시뮬레이터로 시작하고 KIS를 붙인다 | 대체됨 (→ 0041) | lattae-alert |
+| [0012](0012-tick-source.md) | 실시간 체결 원천: 시뮬레이터로 시작하고 KIS를 붙인다 | 대체됨 (→ 0045) | lattae-alert |
 | [0013](0013-local-stack-durability.md) | 로컬 스택은 데이터를 볼륨에 두고 디스크 상한을 건다 | 승인 | lattae-alert |
 | [0014](0014-grounded-feed-visuals.md) | 피드 씬의 핵심 정보를 자료 이미지와 설명 그래픽으로 전달한다 | 폐기 (→ 0015) | lattae-feed |
 | [0015](0015-editorial-background-feed.md) | 전체 배경 이미지와 기사 핵심 자막 형식으로 피드를 개선한다 | 제안 | lattae-feed |
@@ -42,25 +42,32 @@
 | [0034](0034-deploy-stage-timings.md) | 배포는 단계별 소요 시간을 lattae-api에 기록하고 어드민 배포 탭에서 본다 | 승인 | Infra, lattae-api, lattae-admin |
 | [0035](0035-app-update-keeps-sw-registration.md) | 앱 업데이트 버튼은 서비스 워커 등록을 해제하지 않는다 | 승인 | lattae-app |
 | [0036](0036-availability-during-deploy.md) | 배포 중 알림 설정 실패: 원인 후보와 대응 | 제안 | Infra, lattae-api, lattae-alert, lattae-app |
-| [0037](0037-server-side-recommendation.md) | 서버 사이드 추천은 학습·서빙·평가를 한 서비스에 두고, 랭킹은 v2에서 v3로 A/B로 바꾼다 | 제안 | lattae-recommend, lattae-api, lattae-app |
+| [0037](0037-server-side-recommendation.md) | 서버 사이드 추천은 학습·서빙·평가를 한 서비스에 두고, 랭킹은 v2에서 v3로 A/B로 바꾼다 | 승인 | lattae-recommend, lattae-api, lattae-app |
 | [0038](0038-cause-worker-decision-and-llm.md) | 장중 원인 확인은 뒤에서 한다: 판정 모델은 기록만, 확정은 검증을 통과한 Qwen만 | 승인 | lattae-alert, lattae-collector, Infra |
 | [0039](0039-build-images-in-github-actions.md) | 운영 이미지는 GitHub Actions에서 빌드해 Artifact Registry에 올린다 | 승인 | Infra |
-| [0040](0040-app-theme-status-and-feed-cache.md) | 홈 관심 테마 현황은 시장 공통 API로 받고, 피드 그리드는 메모리 캐시로 다시 그린다 | 승인 | lattae-alert, lattae-app |
-| [0041](0041-likely-reason-first-push-and-synthesis.md) | 첫 알림에 사전 정리한 유력한 이유를 싣고, 장중에는 여러 신호를 종합해 다듬는다 | 제안 | lattae-alert, lattae-collector, Infra |
-| [0042](0042-llamacpp-disk-streaming-background-model.md) | 백그라운드 판단은 llama.cpp로 큰 MoE 모델을 디스크에서 읽어 돌리고, 모델 선택은 MLflow 별칭으로 한다 | 대체됨(0050) | lattae-alert, Infra |
-| [0043](0043-faster-helm-rollout.md) | 배포 대기를 줄인다: 워커는 바로 끝나고, Airflow는 이미지가 바뀌어도 다시 뜨지 않는다 | 제안 | Infra, lattae-alert |
-| [0044](0044-nearest-and-final-inference.md) | 원인은 '최근접 추론 → 최종 추론' 두 단계로 말하고, 첫 알림에 바로 이유를 싣는다 | 제안 | lattae-alert, lattae-app |
-| [0050](0050-retire-llamacpp-challenger.md) | Qwen4(llama.cpp) challenger를 내리고 llama.cpp 서버를 끈다 | 채택 | MLflow, Infra |
-| [0051](0051-evidence-quality-before-more-sources.md) | 출처를 늘리기 전에 근거의 질을 고친다: 절차 공시 제외, 업종 원인 확정 시험, 실제 수급 근거 | 제안 | lattae-alert, lattae-collector, Infra |
-| [0053](0053-event-graph-for-cause.md) | 급변 원인을 '종목명이 많이 나온 기사'가 아니라 사건 그래프의 마지막 조각으로 찾는다 | 승인 | lattae-alert, lattae-collector, Infra, MLflow |
-| [0054](0054-cause-inference-history.md) | 급변 이유를 추론하는 구조와 프롬프트의 변화를 한곳에 기록한다 | 승인 | lattae-alert, Infra, MLflow |
+| [0040](0040-app-theme-status-and-feed-cache.md) | 홈 관심 테마 현황(수급 · 추이 포함)은 시장 공통 API로 받고, 피드 그리드는 메모리 캐시로 다시 그린다 | 승인 | lattae-alert, lattae-app |
+| [0041](0041-likely-reason-first-push-and-synthesis.md) | 첫 알림에 사전 정리한 유력한 이유를 싣고, 장중에는 여러 신호를 종합해 다듬는다 | 승인 | lattae-alert, lattae-collector, Infra |
+| [0042](0042-llamacpp-disk-streaming-background-model.md) | 백그라운드 판단은 llama.cpp로 큰 MoE 모델을 디스크에서 읽어 돌리고, 모델 선택은 MLflow 별칭으로 한다 | 대체됨 (→ 0050) | lattae-alert, Infra |
+| [0043](0043-faster-helm-rollout.md) | 배포 대기를 줄인다: 워커는 바로 끝나고, Airflow는 이미지가 바뀌어도 다시 뜨지 않는다 | 승인 | Infra, lattae-alert |
+| [0044](0044-nearest-and-final-inference.md) | 원인은 '최근접 추론 → 최종 추론' 두 단계로 말하고, 첫 알림에 바로 이유를 싣는다 | 승인 | lattae-alert, lattae-app |
 | [0045](0045-tick-source-kiwoom.md) | 실시간 체결 원천은 키움 REST · WebSocket이고, 시뮬레이터는 급변 신호만 지어낸다 | 승인 | lattae-alert, Infra |
 | [0046](0046-account-alert-inbox.md) | 앱 알림함은 계정의 보유 종목 · 알림 기준으로 서버가 걸러 보여 준다 | 승인 | lattae-api, lattae-alert, lattae-app |
 | [0047](0047-cause-confirmation-and-nightly-correction.md) | 원인 확정은 그 종목을 직접 다룬 자료로만 하고, 야간 재분석이 실시간 확정을 바로잡는다 | 승인 | lattae-alert |
 | [0048](0048-market-state-and-partial.md) | 업종 · 테마 동반 등락을 계속 계산하고, 직접 자료 없이 동반이면 "범위만 확인"으로 말한다 | 승인 | lattae-alert, Infra, StocksTag |
 | [0049](0049-template-first-llm-async.md) | 첫 알림 문장은 템플릿으로 만들고, LLM은 비동기 일만 맡는다 | 제안 | lattae-alert |
+| [0050](0050-retire-llamacpp-challenger.md) | Qwen4(llama.cpp) challenger를 내리고 llama.cpp 서버를 끈다 | 승인 | MLflow, Infra |
+| [0051](0051-evidence-quality-before-more-sources.md) | 출처를 늘리기 전에 근거의 질을 고친다: 절차 공시 제외, 업종 원인 확정 시험, 실제 수급 근거 | 승인 | lattae-alert, lattae-collector, Infra |
 | [0052](0052-portfolio-news-map-and-recommended-reel.md) | 내 종목을 중심으로 실제 뉴스의 연결을 보여 주고, 최고 점수 추천 릴스로 이어 준다 | 승인 | lattae-api, lattae-app |
-| [0055](0055-theme-media-sources.md) | 업종 매체 30곳과 기업 전문지 8곳을 더해 모든 종목의 기사를 넓힌다 | 제안 | lattae-collector, lattae-alert |
+| [0053](0053-event-graph-for-cause.md) | 급변 원인을 '종목명이 많이 나온 기사'가 아니라 사건 그래프의 마지막 조각으로 찾는다 | 승인 | lattae-alert, lattae-collector, Infra, MLflow |
+| [0054](0054-cause-inference-history.md) | 급변 이유를 추론하는 구조와 프롬프트의 변화를 한곳에 기록한다 | 승인 | lattae-alert, Infra, MLflow |
+| [0055](0055-theme-media-sources.md) | 업종 매체 30곳과 기업 전문지 8곳을 더해 모든 종목의 기사를 넓힌다 | 승인 | lattae-collector, lattae-alert |
+| [0057](0057-data-warehouse-and-cause-review.md) | 급변 판단의 재료와 결과를 웨어하우스로 쌓고, 어드민에서 사람이 검수한다 | 승인 | lattae-alert, lattae-api, lattae-admin |
+| [0058](0058-admin-console-real-data-only.md) | 운영 어드민은 로그인 뒤에만 열고 실제 데이터만 보인다. 배포도 여기서 요청한다 | 승인 | lattae-admin, lattae-api, lattae-alert, lattae-app, Infra |
+| [0059](0059-move-test-and-stage-latency.md) | 급변 테스트는 합성 종목으로 운영 경로를 그대로 지나게 하고, 단계별 시각을 저장한다 | 승인 | lattae-alert, lattae-api, lattae-admin |
+| [0060](0060-behavior-and-evaluation-data.md) | 추천과 급변 설명은 사용자 행동과 당시 입력을 함께 저장해 평가한다 | 승인 | lattae-api, lattae-app, lattae-alert, lattae-admin |
+| [0061](0061-evidence-rss-inference-only.md) | 언론사 · 기관 RSS는 제목과 요약만 추론용으로 받고, 게시 시각이 분명한 자료만 확정에 쓴다 | 승인 | lattae-collector, lattae-alert, Infra |
+| [0062](0062-google-login-and-account-portfolio.md) | 로그인은 Firebase 구글 계정으로 하고, 포트폴리오는 계정별로 서버 DB에 둔다 | 승인 | lattae-api, lattae-app |
+| [0063](0063-user-threshold-alerts.md) | 급변 알림은 사용자가 종목마다 정한 등락률을 넘을 때 보낸다 | 승인 | lattae-alert, lattae-api, lattae-app |
 
 ## 새 ADR 쓰는 법
 

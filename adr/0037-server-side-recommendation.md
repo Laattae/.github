@@ -1,6 +1,6 @@
 # 0037. 서버 사이드 추천은 학습·서빙·평가를 한 서비스에 두고, 랭킹은 v2에서 v3로 A/B로 바꾼다
 
-- 상태: 제안
+- 상태: 승인(서버 v2 순위 적용. v3는 등록만 하고 사용자에게 내보내지 않음)
 - 날짜: 2026-12-21
 - 범위: lattae-recommend, lattae-api, lattae-app
 
@@ -36,6 +36,20 @@
 
 - lattae-recommend 레포가 origin/main에 올라갔다: v2 포팅(골든 패리티), 학습 파이프라인(라벨→CF→LTR, 교차적합), reco-ml-v3 서빙, A/B 분기·v2 폴백, 노출 기준 평가(실DB 로더 + 시뮬레이션), 서버 카탈로그·숨김 제외·유튜브 후보. 테스트는 로컬에서 통과한다(60개).
 - **v3 모델 등록 경로를 붙였다**(`feat/v3-serving`). 기동 시 실로그로 V3Ranker를 학습해 등록하고, `load_from_postgres`가 `uid`·`preferences`도 읽게 고쳐 CF가 유저별로 학습된다(기존엔 누락돼 CF가 유저 1명으로 붕괴했다). 운영 Postgres에 붙여 읽기전용으로 검증했다: 유저 5명·runs 394·events 3082, 학습 1.9초, 실제 v3 순위 생성.
-- **아직 운영 유저에게 reco-ml-v3가 나가지 않는다.** 남은 것: recommend 디플로이에 `DATABASE_URL`(스키마 `app`)·`V3_TRAINING_ENABLED` env 추가, 새 이미지 빌드(ADR 0037 GitHub Actions→Artifact Registry 경로), lattae-app이 서버 순위를 받아 쓰는 연결, A/B 비율(`v3Share`)을 여는 배포. 지표의 "실제 개선"은 실로그가 더 쌓여야 의미가 생긴다(현재 실유저 5명·클릭 32건이라 초반엔 노이즈).
+- **아직 운영 유저에게 reco-ml-v3가 나가지 않는다.** 남은 것: recommend 디플로이에 `DATABASE_URL`(스키마 `app`)·`V3_TRAINING_ENABLED` env 추가, 새 이미지 빌드([0039](0039-build-images-in-github-actions.md) GitHub Actions→Artifact Registry 경로), lattae-app이 서버 순위를 받아 쓰는 연결, A/B 비율(`v3Share`)을 여는 배포. 지표의 "실제 개선"은 실로그가 더 쌓여야 의미가 생긴다(현재 실유저 5명·클릭 32건이라 초반엔 노이즈).
 - 실인프라(Elasticsearch kNN, Redis+Flink 피처, Ollama 설명, 운영 Postgres)는 아직 결합하지 않았고 코드에 `실인프라 연결 필요`로 표시했다. 인메모리 대체물로 정확성만 검증한 상태다.
 - 학습·평가는 지금 수동 실행이다. 주기 재학습과 지표 추이 적재(스케줄러)는 다음 단계다.
+
+## 이후 바뀐 것 (2026-12-23 확인)
+
+위 "아직 운영 유저에게 나가지 않는다"의 남은 일은 이렇게 됐다.
+
+| 남은 일 | 지금 |
+|---|---|
+| 배포 설정(`DATABASE_URL`, `V3_TRAINING_ENABLED`) | 완료. 기동할 때 v3를 학습해 등록한다(Infra#23 · #24) |
+| 앱이 서버 순위를 받아 쓰기 | 완료. 앱 → lattae-api → lattae-recommend(lattae-api#8, lattae-app#16). 서버가 실패하면 앱이 같은 v2를 기기에서 계산하고, 그 사실을 알고리즘 버전에 남긴다 |
+| v3를 사용자에게 내보내기 | **안 했다.** lattae-api가 A/B 값을 보내지 않고, 추천 서비스의 기본값도 꺼짐이라 모두 v2를 받는다 |
+
+- 사용자 id는 lattae-api가 로그인 토큰에서만 읽어 넘긴다.
+- 운영에서 v3 비율을 강제로 100%로 준 요청에 v3가 응답하는 것은 확인했다(Infra#24). 실제 사용자에게 더 나은지는 재지 않았다.
+- v3를 열려면 lattae-api가 비율을 보내게 고쳐야 한다. 주기 재학습도 아직 없다.

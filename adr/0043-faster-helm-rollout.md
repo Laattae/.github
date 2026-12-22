@@ -1,6 +1,6 @@
 # 0043. 배포 대기를 줄인다: 워커는 바로 끝나고, Airflow는 이미지가 바뀌어도 다시 뜨지 않는다
 
-- 상태: 제안(Infra, lattae-alert `feat/faster-rollout` 리뷰 중)
+- 상태: 승인(Infra#35, lattae-alert#40 머지)
 - 날짜: 2026-12-21
 - 범위: Infra(차트, deploy 워크플로), lattae-alert(realtime 진입점, Airflow DAG)
 - 관련: [0039](0039-build-images-in-github-actions.md)

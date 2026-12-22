@@ -1,6 +1,6 @@
 # 0041. 첫 알림에 사전 정리한 유력한 이유를 싣고, 장중에는 여러 신호를 종합해 다듬는다
 
-- 상태: 제안(lattae-alert#33, Infra#31, lattae-collector#6 리뷰 중)
+- 상태: 승인(lattae-alert#33, Infra#31, lattae-collector#6 머지). 장중 종합 판단은 [0053](0053-event-graph-for-cause.md)을 켜면서 멈춤
 - 날짜: 2026-12-21
 - 범위: lattae-alert(realtime · Django), lattae-collector, Infra(차트), MLflow 프롬프트 레지스트리
 
@@ -92,3 +92,10 @@
     - 종합 판단 통과율(`worker.synthesis.ok`)
     - 정정 알림 수
   - 1년치 시세 백필(`lattae-prices --weekdays 260`)
+
+## 이후 바뀐 것 (2026-12-23 확인)
+
+- **방향이 어긋난 요인은 버린다**(lattae-alert#36). 상승 요인에 '우려 · 부진', 하락 요인에 '기대 · 수혜' 같은 말이 있으면 그 방향을 비운다.
+- **비교용 그림자 카드를 만든다**(lattae-alert#38, Infra#32). 같은 입력을 SSAFY GMS의 gpt-4o에도 준다. 결과는 따로 저장하고 사용자에게 보이지 않는다. 프로젝트 기간에만 쓰는 크레딧이다. 어느 쪽이 나았는지 비교한 결과는 기록이 없다.
+- **장중 갱신은 15분마다 최대 3건으로 줄였다.** Ollama를 사건 그래프가 먼저 쓰게 하려는 것이다([0053](0053-event-graph-for-cause.md)).
+- 첫 알림 문구와 갱신 알림 규칙은 [0044](0044-nearest-and-final-inference.md)에서 바뀌었다.

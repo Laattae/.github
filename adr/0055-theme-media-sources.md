@@ -1,6 +1,6 @@
 # 0055. 업종 매체 30곳과 기업 전문지 8곳을 더해 모든 종목의 기사를 넓힌다
 
-- 상태: 제안(lattae-collector#12, lattae-alert#59 리뷰 중)
+- 상태: 승인(lattae-collector#12, lattae-alert#59, lattae-admin#14 머지 · 배포)
 - 날짜: 2026-12-23
 - 범위: lattae-collector, lattae-alert(realtime)
 - 관련: [0051](0051-evidence-quality-before-more-sources.md)(출처보다 근거의 질 먼저), [0053](0053-event-graph-for-cause.md)(사건 그래프), [0054](0054-cause-inference-history.md)(추론 변화 기록)
@@ -75,7 +75,7 @@
 
 처음에는 매체마다 30건까지만 받아 로컬에서 잰 2,020건보다 적다. 비즈니스포스트는 서버에서 HTTP 오류가 나 받지 못했다. 하루 유입량은 아직 재지 않았다.
 
-Elasticsearch는 기존 문서 평균(741바이트, 제목만 있는 공시 포함)보다 조금 크게 잡았다. Kafka에도 보존 기간 동안 사본이 남는데 재지 않았다. **배포 뒤 운영에서 실제로 늘어난 용량은 아직 재지 않았다.** 어드민 데이터 웨어하우스 개요가 날마다 저장 용량을 기록하므로, 거기서 본 값을 이 표에 적는다.
+Elasticsearch는 기존 문서 평균(741바이트, 제목만 있는 공시 포함)보다 조금 크게 잡았다. Kafka에도 보존 기간 동안 사본이 남는데 재지 않았다. 그 뒤의 하루 단위 용량은 어드민 데이터 웨어하우스 개요가 날마다 기록한다([0057](0057-data-warehouse-and-cause-review.md)).
 
 ## 업종별로 기사에 나온 종목
 

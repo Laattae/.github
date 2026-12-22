@@ -1,6 +1,6 @@
 # 0050. Qwen4(llama.cpp) challenger를 내리고 llama.cpp 서버를 끈다
 
-- 상태: 채택(MLflow 별칭 정리 완료, Infra PR 리뷰 중)
+- 상태: 승인(MLflow 별칭 정리, Infra#38 머지)
 - 날짜: 2026-12-22
 - 범위: MLflow 프롬프트 레지스트리, Infra(차트)
 - 관련: [0042](0042-llamacpp-disk-streaming-background-model.md)를 대체한다(서버 구성과 `llamacpp/` 라우팅 코드는 남긴다)
