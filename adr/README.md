@@ -68,6 +68,7 @@
 | [0061](0061-evidence-rss-inference-only.md) | 언론사 · 기관 RSS는 제목과 요약만 추론용으로 받고, 게시 시각이 분명한 자료만 확정에 쓴다 | 승인 | lattae-collector, lattae-alert, Infra |
 | [0062](0062-google-login-and-account-portfolio.md) | 로그인은 Firebase 구글 계정으로 하고, 포트폴리오는 계정별로 서버 DB에 둔다 | 승인 | lattae-api, lattae-app |
 | [0063](0063-user-threshold-alerts.md) | 급변 알림은 사용자가 종목마다 정한 등락률을 넘을 때 보낸다 | 승인 | lattae-alert, lattae-api, lattae-app |
+| [0064](0064-event-relation-rules-not-model.md) | 사건 관계는 판정 모델 대신 닮음 규칙으로 가린다 | 제안 | lattae-alert |
 
 ## 새 ADR 쓰는 법
 
