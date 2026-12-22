@@ -57,6 +57,7 @@
 | [0047](0047-cause-confirmation-and-nightly-correction.md) | 원인 확정은 그 종목을 직접 다룬 자료로만 하고, 야간 재분석이 실시간 확정을 바로잡는다 | 승인 | lattae-alert |
 | [0048](0048-market-state-and-partial.md) | 업종 · 테마 동반 등락을 계속 계산하고, 직접 자료 없이 동반이면 "범위만 확인"으로 말한다 | 승인 | lattae-alert, Infra, StocksTag |
 | [0049](0049-template-first-llm-async.md) | 첫 알림 문장은 템플릿으로 만들고, LLM은 비동기 일만 맡는다 | 제안 | lattae-alert |
+| [0052](0052-portfolio-news-map-and-recommended-reel.md) | 내 종목을 중심으로 실제 뉴스의 연결을 보여 주고, 최고 점수 추천 릴스로 이어 준다 | 승인 | lattae-api, lattae-app |
 
 ## 새 ADR 쓰는 법
 
