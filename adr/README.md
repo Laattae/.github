@@ -52,6 +52,7 @@
 | [0044](0044-nearest-and-final-inference.md) | 원인은 '최근접 추론 → 최종 추론' 두 단계로 말하고, 첫 알림에 바로 이유를 싣는다 | 제안 | lattae-alert, lattae-app |
 | [0050](0050-retire-llamacpp-challenger.md) | Qwen4(llama.cpp) challenger를 내리고 llama.cpp 서버를 끈다 | 채택 | MLflow, Infra |
 | [0051](0051-evidence-quality-before-more-sources.md) | 출처를 늘리기 전에 근거의 질을 고친다: 절차 공시 제외, 업종 원인 확정 시험, 실제 수급 근거 | 제안 | lattae-alert, lattae-collector, Infra |
+| [0053](0053-event-graph-for-cause.md) | 급변 원인을 '종목명이 많이 나온 기사'가 아니라 사건 그래프의 마지막 조각으로 찾는다 | 제안 | lattae-alert, lattae-collector, MLflow |
 | [0045](0045-tick-source-kiwoom.md) | 실시간 체결 원천은 키움 REST · WebSocket이고, 시뮬레이터는 급변 신호만 지어낸다 | 승인 | lattae-alert, Infra |
 | [0046](0046-account-alert-inbox.md) | 앱 알림함은 계정의 보유 종목 · 알림 기준으로 서버가 걸러 보여 준다 | 승인 | lattae-api, lattae-alert, lattae-app |
 | [0047](0047-cause-confirmation-and-nightly-correction.md) | 원인 확정은 그 종목을 직접 다룬 자료로만 하고, 야간 재분석이 실시간 확정을 바로잡는다 | 승인 | lattae-alert |
