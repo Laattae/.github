@@ -4,6 +4,12 @@
 - 날짜: 2026-12-18
 - 범위: Infra
 
+## 먼저 읽기: 아래 결정에서 바뀐 것 (2026-12-23 확인)
+
+- core에 업종 · 테마 계산(`market-state`), 추천(`lattae-recommend`), 키움 체결 수신이 더해졌다.
+- batch에 MLflow, 장 전 카드(`premarket`), 원인 확인(`cause-worker`), 사건 그래프(`event-graph-worker`)가 더해졌다. batch가 죽으면 첫 알림은 대기 문구나 미리 만든 카드로 나가고, 이유는 워커가 돌아온 뒤 이어서 간다([0044](0044-nearest-and-final-inference.md)).
+- batch 디스크는 큰 모델 시험 때문에 40GB에서 80GB로 늘렸다(Infra#33). 디스크 크기를 바꿔도 Terraform이 서버를 다시 만들지 않게 했다. 그 모델은 [0050](0050-retire-llamacpp-challenger.md)에서 내렸다.
+
 ## 맥락
 
 GCP 체험 한도(vCPU 8개) 안에서 8코어/32GB 한 대와 4코어/16GB 두 대 중 하나를 골라야 했다. 비용은 거의 같다. 실제 운영을 가정한 구조로 만들고 싶었다.
@@ -34,9 +40,3 @@ GCP 체험 한도(vCPU 8개) 안에서 8코어/32GB 한 대와 4코어/16GB 두 
 - 배치 · LLM 부하가 실시간 알림 지연에 영향을 주지 않는다.
 - 서버 간 통신(Kafka · Postgres · ES)이 생겼다. 쿠버네티스 Service 이름으로 묶어 앱 설정은 바꾸지 않았다.
 - 한 노드의 남는 메모리를 다른 노드가 쓸 수 없다. 현재 메모리 요청량은 core 약 7GB, batch 약 5GB다.
-
-## 이후 바뀐 것 (2026-12-23 확인)
-
-- core에 업종 · 테마 계산(`market-state`), 추천(`lattae-recommend`), 키움 체결 수신이 더해졌다.
-- batch에 MLflow, 장 전 카드(`premarket`), 원인 확인(`cause-worker`), 사건 그래프(`event-graph-worker`)가 더해졌다. batch가 죽으면 첫 알림은 대기 문구나 미리 만든 카드로 나가고, 이유는 워커가 돌아온 뒤 이어서 간다([0044](0044-nearest-and-final-inference.md)).
-- batch 디스크는 큰 모델 시험 때문에 40GB에서 80GB로 늘렸다(Infra#33). 디스크 크기를 바꿔도 Terraform이 서버를 다시 만들지 않게 했다. 그 모델은 [0050](0050-retire-llamacpp-challenger.md)에서 내렸다.

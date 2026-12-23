@@ -4,6 +4,10 @@
 - 날짜: 2026-12-21
 - 범위: Infra, lattae-api, lattae-admin
 
+## 먼저 읽기: 아래 결정에서 바뀐 것 (2026-12-23 확인)
+
+- 이미지 빌드가 GitHub Actions로 옮겨 가면서 "같은 태그가 있으면 빌드를 건너뛴다"가 해결됐다([0039](0039-build-images-in-github-actions.md)). Helm 대기 시간은 [0043](0043-faster-helm-rollout.md)에서 줄였다.
+
 ## 맥락
 
 어드민 배포 탭은 GitHub Actions 실행별 전체 소요 시간만 보여 줬다. 배포가 왜 오래 걸리는지, 어느 이미지가 느린지, 실패가 어느 단계에서 났는지는 Actions 로그를 열어 시각을 직접 빼 봐야 알 수 있었다. 배포는 SSH 한 단계 안에서 deploy.sh가 다 하므로, GitHub의 step 시간으로는 나눌 수 없다.
@@ -40,7 +44,3 @@
 - 이후 할 일:
   - 같은 태그가 레지스트리에 있으면 빌드를 건너뛴다.
   - `-dirty` 판정에서 권한 변경을 무시한다.
-
-## 이후 바뀐 것 (2026-12-23 확인)
-
-- 이미지 빌드가 GitHub Actions로 옮겨 가면서 "같은 태그가 있으면 빌드를 건너뛴다"가 해결됐다([0039](0039-build-images-in-github-actions.md)). Helm 대기 시간은 [0043](0043-faster-helm-rollout.md)에서 줄였다.

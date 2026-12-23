@@ -4,6 +4,12 @@
 - 날짜: 2026-12-18
 - 범위: lattae-alert, Infra
 
+## 먼저 읽기: 아래 결정에서 바뀐 것 (2026-12-23 확인)
+
+- 운영에서 키움 체결을 받고 있다. 12/21 운영 급변이 키움 경로로 들어왔다(lattae-alert#28). 차트 기본값은 `none`이고, 운영 값은 배포 설정에서 준다.
+- 체결 메시지에 종목 이름을 함께 싣는다. 종목 프로필이 없으면 이름 자리에 코드가 저장됐기 때문이다(lattae-alert#28).
+- 키움 앱 키의 허용 IP는 core뿐이라, batch 노드에서는 키움을 부르지 않고 `market-state`가 받은 값을 ES로 읽는다([0051](0051-evidence-quality-before-more-sources.md)).
+
 ## 맥락
 
 [0012](0012-tick-source.md)는 "시뮬레이터로 시작하고 KIS를 붙인다"는 제안에서 멈춰 있었다. 그사이 두 가지가 바뀌었다.
@@ -38,9 +44,3 @@
 - 같은 시험에서 실시간 원인이 방향이 반대인 실제 기사를 골랐다. 실제 문서를 쓰니 원인 품질 문제가 처음 드러났다(→ [0047](0047-cause-confirmation-and-nightly-correction.md)).
 - 남은 일: 키움 앱 키에 core IP 등록, `TICK_SOURCE=kiwoom` 운영 확인. 감시 종목을 늘리면 구독 수도 함께 는다(→ [0048](0048-market-state-and-partial.md)).
 - [0012](0012-tick-source.md)는 이 ADR로 대체됐다.
-
-## 이후 바뀐 것 (2026-12-23 확인)
-
-- 운영에서 키움 체결을 받고 있다. 12/21 운영 급변이 키움 경로로 들어왔다(lattae-alert#28). 차트 기본값은 `none`이고, 운영 값은 배포 설정에서 준다.
-- 체결 메시지에 종목 이름을 함께 싣는다. 종목 프로필이 없으면 이름 자리에 코드가 저장됐기 때문이다(lattae-alert#28).
-- 키움 앱 키의 허용 IP는 core뿐이라, batch 노드에서는 키움을 부르지 않고 `market-state`가 받은 값을 ES로 읽는다([0051](0051-evidence-quality-before-more-sources.md)).

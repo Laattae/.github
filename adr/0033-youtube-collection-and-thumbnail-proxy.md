@@ -4,6 +4,12 @@
 - 날짜: 2026-12-21
 - 범위: lattae-api, lattae-app, lattae-admin
 
+## 먼저 읽기: 아래 결정에서 바뀐 것 (2026-12-23 확인)
+
+- YouTube 영상은 재생과 시청을 세지 않고 노출 · 클릭 · 좋아요 · 저장만 남긴다([0060](0060-behavior-and-evaluation-data.md)).
+- 공개된 YouTube 영상은 서버 추천 후보에도 들어간다([0037](0037-server-side-recommendation.md)).
+- 관리자는 승인 채널, 길이·게시 기간·제외어·수집 주기와 `reviewRequired` 정책을 조정할 수 있다. 검수를 요구하는 정책에서는 사람 승인 뒤 공개한다. 검수 요구를 끈 경우에도 수집 자격을 통과하고 뉴스 태그가 있는 신규 영상만 자동 공개한다. [API #10](https://github.com/Laattae/lattae-api/pull/10) · [Admin #6](https://github.com/Laattae/lattae-admin/pull/6)
+
 ## 맥락
 
 피드에 자체 숏폼 말고 경제 · 증권 채널의 YouTube 숏폼도 섞기로 했다. 수집 코드(lattae-api `youtube` 패키지)와 어드민 설정 화면은 이미 있었지만, 운영에서는 꺼져 있었고(승인 채널 0개) API 키도 연결되지 않았다. 2026-12-20에 키를 연결하고 처음 켜자 세 가지 문제가 드러났다.
@@ -37,9 +43,3 @@
 - 이후 할 일:
   - 승인 채널과 제외어는 운영하면서 조정한다(어드민 YouTube 설정, 변경 이력이 남는다).
   - 검수 대기 영상이 쌓이면 어드민 알림을 검토한다.
-
-## 이후 바뀐 것 (2026-12-23 확인)
-
-- YouTube 영상은 재생과 시청을 세지 않고 노출 · 클릭 · 좋아요 · 저장만 남긴다([0060](0060-behavior-and-evaluation-data.md)).
-- 공개된 YouTube 영상은 서버 추천 후보에도 들어간다([0037](0037-server-side-recommendation.md)).
-- 관리자는 승인 채널, 길이·게시 기간·제외어·수집 주기와 `reviewRequired` 정책을 조정할 수 있다. 검수를 요구하는 정책에서는 사람 승인 뒤 공개한다. 검수 요구를 끈 경우에도 수집 자격을 통과하고 뉴스 태그가 있는 신규 영상만 자동 공개한다. [API #10](https://github.com/Laattae/lattae-api/pull/10) · [Admin #6](https://github.com/Laattae/lattae-admin/pull/6)
