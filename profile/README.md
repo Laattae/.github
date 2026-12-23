@@ -76,11 +76,13 @@
 |---|---|
 | [`lattae-app`](https://github.com/Laattae/lattae-app) | Vue PWA: 홈(보유 종목·알림), 급변 상세(추론과 근거), 숏폼 피드 |
 | `lattae-api` | Spring: 인증, 포트폴리오, 푸시 구독, 피드, 어드민 데이터 |
-| `lattae-alert` | 실시간 경로: 감지(Flink), 태깅·추론(Python), 발송(Django), 야간 재분석 |
+| `lattae-alert` | 실시간 경로: 감지(Flink), 태깅·추론(Python), 발송(Django), 종목별 기준 계산(Spark) |
 | `lattae-collector` | 공시·뉴스·일별 시세 수집(유일한 작성자) |
 | [`lattae-recommend`](https://github.com/Laattae/lattae-recommend) | 피드 추천 학습·서빙·평가 |
+| `lattae-feed` | 경제 기사로 뉴스 숏폼 영상을 만든다(대본, 음성, 이미지, 자막) |
 | [`StocksTag`](https://github.com/Laattae/StocksTag) | 종목 마스터와 태그 사전 |
-| `lattae-admin` | 운영 화면(급변, 알림, 배포 이력, 영상 검수) |
+| [`NewsTag`](https://github.com/Laattae/NewsTag) | 경제 뉴스 테마 분류 실험. 피드 태그는 이 레포의 키워드 사전을 쓴다 |
+| `lattae-admin` | 운영 화면(급변 원인 검수, 데이터 웨어하우스, 배포 이력, 영상 관리) |
 | `Infra` | Terraform, Helm 차트, 배포 파이프라인 |
 
 ## 원칙

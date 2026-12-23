@@ -79,7 +79,7 @@
 | [0070](0070-article-cards-and-keep-word-merge.md) | 레벨 0에 기사별 카드를 저장하고, 기사를 합치는 규칙은 바꾸지 않는다 | 승인 | lattae-alert · lattae-admin |
 | [0071](0071-filter-promotional-news.md) | 홍보 기사는 제목 규칙과 큐웬 분류로 급변 이유 후보에서 뺀다 | 승인 | lattae-alert |
 | [0072](0072-separate-warehouse-from-cause-service.md) | 웨어하우스를 구축하는 일과 급변 이유를 찾는 서비스를 나눠 보고, 따로 평가한다 | 승인 | lattae-alert, Infra |
-| [0073](0073-check-live-detection-with-daily-ticks.md) | 하루치 체결을 Spark로 다시 계산해 실시간 급변 감지를 점검한다 | 제안 | lattae-alert |
+| [0073](0073-check-live-detection-with-daily-ticks.md) | 하루치 체결을 Spark로 다시 계산해 실시간 급변 감지를 점검한다 | 승인 | lattae-alert |
 
 ## 새 ADR 쓰는 법
 

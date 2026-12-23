@@ -1,6 +1,6 @@
 # 0073. 하루치 체결을 Spark로 다시 계산해 실시간 급변 감지를 점검한다
 
-- 상태: 제안(lattae-alert#73에서 구현. 머지 · 배포 전)
+- 상태: 승인(2026-12-23 배포. 예약 실행은 아직 확인하지 못함)
 - 날짜: 2026-12-23
 - 범위: lattae-alert
 - 관련: [0002 Flink 감지](0002-flink-move-detection.md), [0006 종목 기준선](0006-nightly-profiles-spark-airflow.md)
