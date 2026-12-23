@@ -75,6 +75,7 @@
 | [0066](0066-ask-related-not-follow-up.md) | 규칙이 놓친 앞 소식만 관계 모델(d3.1-nano)에 CPU로 묻고 급변 판단에 관련 소식으로 보인다 | 승인 | lattae-alert, Infra |
 | [0067](0067-prefer-stated-reason-over-model-pick.md) | 이유를 직접 말한 기사가 있으면 큐웬의 선택보다 앞세우고, 잘린 문장을 근거로 쓰지 않는다 | 승인 | lattae-alert |
 | [0068](0068-show-other-confirmed-news-by-rule.md) | 여러 원인을 모델이 엮게 하지 않고, 확정된 다른 소식을 규칙으로 함께 보여준다 | 승인 | lattae-alert |
+| [0069](0069-warehouse-levels-and-one-article-one-event.md) | 웨어하우스를 기사 · 사건 · 이야기 · 업종 네 레벨로 정리하고, 기사 하나는 사건 하나에만 넣는다 | 승인 | lattae-alert · lattae-api · lattae-admin |
 
 ## 새 ADR 쓰는 법
 
