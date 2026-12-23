@@ -2,6 +2,8 @@
 
 라때의 구조를 바꾸는 결정을 한 건에 한 파일로 남긴다. 왜 그렇게 정했는지, 무엇을 버렸는지가 코드보다 오래 남아야 할 때 쓴다.
 
+현재 운영 구성과 기술별 선택 이유는 [라때 아키텍처와 기술 선택 근거](../docs/tech-stack-rationale.md)에서 본다.
+
 ## 목록
 
 | 번호 | 제목 | 상태 | 범위 |
@@ -68,7 +70,8 @@
 | [0061](0061-evidence-rss-inference-only.md) | 언론사 · 기관 RSS는 제목과 요약만 추론용으로 받고, 게시 시각이 분명한 자료만 확정에 쓴다 | 승인 | lattae-collector, lattae-alert, Infra |
 | [0062](0062-google-login-and-account-portfolio.md) | 로그인은 Firebase 구글 계정으로 하고, 포트폴리오는 계정별로 서버 DB에 둔다 | 승인 | lattae-api, lattae-app |
 | [0063](0063-user-threshold-alerts.md) | 급변 알림은 사용자가 종목마다 정한 등락률을 넘을 때 보낸다 | 승인 | lattae-alert, lattae-api, lattae-app |
-| [0064](0064-event-relation-rules-not-model.md) | 사건 관계는 판정 모델 대신 닮음 규칙으로 가린다 | 제안 | lattae-alert |
+| [0064](0064-event-relation-rules-not-model.md) | 사건 병합과 연결에 제목·본문 닮음을 확인한다 | 승인 | lattae-alert |
+| [0065](0065-decision-model-for-event-relations.md) | 공시 근거와 후보 검색을 보강하고 사건 관계 판정 모델을 평가한다 | 제안 | lattae-collector, lattae-alert, Infra |
 
 ## 새 ADR 쓰는 법
 

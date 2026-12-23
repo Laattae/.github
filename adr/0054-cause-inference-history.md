@@ -162,7 +162,7 @@
      → 3% 이상이면 그래프에서 후보 사건을 찾고 점수를 매김
         → 기사가 이유를 직접 말하면 원문 제목으로 먼저 답함
         → Qwen이 최대 3개 중에서 고름 → 원문과 대조 → 앱에 반영
-기사·공시 → 같은 사건으로 합치기 → Qwen이 사건 추출 → 앞 사건과 잇기
+기사·공시 → 규칙으로 같은 사건 병합과 선행 사건 연결 → 필요할 때 Qwen 사건 추출
 ```
 
 | 후보 점수 | 값 |
@@ -183,6 +183,8 @@
 | `lattae-graph-extract`, `lattae-graph-judge` | 운영 |
 | `lattae-premarket-group`, `lattae-premarket-stock` | 운영 |
 | `lattae-cause`, `lattae-synthesis` | 멈춤. 그래프를 끄면 다시 쓴다 |
+
+후속 비교에서 상투어 때문에 생기는 병합·오연결을 줄이기 위해 제목·본문 닮음 규칙을 보강했다. 코드에는 규칙과 오프라인 실험이 병합됐다. 선행 사건 판정 모델은 품질과 처리량 기준을 통과한 뒤 섀도로 검토한다. [0064](0064-event-relation-rules-not-model.md) · [0065](0065-decision-model-for-event-relations.md)
 
 ## 배운 것
 

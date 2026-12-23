@@ -42,3 +42,4 @@
 
 - YouTube 영상은 재생과 시청을 세지 않고 노출 · 클릭 · 좋아요 · 저장만 남긴다([0060](0060-behavior-and-evaluation-data.md)).
 - 공개된 YouTube 영상은 서버 추천 후보에도 들어간다([0037](0037-server-side-recommendation.md)).
+- 관리자는 승인 채널, 길이·게시 기간·제외어·수집 주기와 `reviewRequired` 정책을 조정할 수 있다. 검수를 요구하는 정책에서는 사람 승인 뒤 공개한다. 검수 요구를 끈 경우에도 수집 자격을 통과하고 뉴스 태그가 있는 신규 영상만 자동 공개한다. [API #10](https://github.com/Laattae/lattae-api/pull/10) · [Admin #6](https://github.com/Laattae/lattae-admin/pull/6)

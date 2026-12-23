@@ -1,8 +1,9 @@
 # 0064. 사건 관계는 모델 대신 닮음 규칙으로 가린다
 
-- 상태: 제안(lattae-alert PR 머지 전)
+- 상태: 승인. [Alert #61 규칙 보강](https://github.com/Laattae/lattae-alert/pull/61)과 [#62 오프라인 실험](https://github.com/Laattae/lattae-alert/pull/62) 병합
 - 날짜: 2026-12-23
-- 관련: [0053](0053-event-graph-for-cause.md), [0054](0054-cause-inference-history.md)
+- 범위: lattae-alert
+- 관련: [0053](0053-event-graph-for-cause.md), [0054](0054-cause-inference-history.md), [0065 후속 도입 검토](0065-decision-model-for-event-relations.md)
 
 ## 배경
 
@@ -12,7 +13,7 @@
 
 ## 결정
 
-1. **판정 모델을 넣지 않는다.** 후속 정밀도 기준은 90%인데 가장 나은 구성도 20%였다.
+1. **현재 연결에는 규칙을 사용한다.** 후속 정밀도 기준은 90%인데 가장 나은 구성도 20%였다. 새 실험의 재평가 조건은 [0065](0065-decision-model-for-event-relations.md)에 기록한다.
 2. **합치거나 이을 때 닮음을 함께 본다.** 드문 낱말을 크게 친 닮음이 전체와 제목 모두 기준을 넘어야 한다. 합칠 때는 전체 0.15와 제목 0.1, 이을 때는 둘 다 0.15다. 전체가 0.35를 넘으면 제목은 보지 않는다.
 3. **놓치는 것보다 잘못 잇는 것을 더 나쁘게 본다.** 지어낸 연결을 보이지 않는다는 원칙(0005)을 따른다.
 

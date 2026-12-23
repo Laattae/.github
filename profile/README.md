@@ -30,7 +30,7 @@
 
 - 장중 체결, 공시, 뉴스를 계속 받습니다.
 - 보유 종목이 **그 종목의 평소 변동폭을 벗어나는 순간** 알림을 보냅니다.
-- 알림에는 그 시점에 가장 인과성이 높은 이유(**최근접 추론**)를 함께 싣습니다.
+- 알림에는 그 시점에 확인한 근거로 고른 **최근접 추론**을 함께 표시합니다. 근거가 부족하면 원인 미확인 상태로 둡니다.
 - 이 종목을 직접 다룬 공시·기사로 확인되면 **최종 추론**으로 바꿉니다.
 - 상세 화면은 왜 그렇게 추론했는지와 근거마다의 관련도를 보여 줍니다.
 
@@ -43,53 +43,15 @@
 | **원인을 지어내면 안 된다** | 근거는 검색된 공시·뉴스와 계산값(업종 동반, 시장 흐름, 수급)으로만 쓴다. 최종 추론은 직접 자료와 시각 검증을 통과해야 한다 |
 | **어느 문서가 어느 종목 이야기인지** 1초 안에 알아야 한다 | 문서가 들어오는 순간 ES percolator로 거꾸로 태깅한다(한국어 형태소 nori, 이름 포함 충돌은 후처리) |
 | **모델을 바꾸면 전체가 한 번에 바뀐다** | 모델·프롬프트 묶음을 MLflow 레지스트리 별칭(`champion` / `challenger`)으로 관리한다. 운영 데이터로 나란히 비교한 뒤 옮긴다 |
-| **예산은 클라우드 체험 크레딧뿐이다** | 관리형 서비스 대신 VM 두 대에 k3s를 올린다. LLM은 CPU에서 돌린다(큰 모델은 디스크 스트리밍) |
+| **컴퓨팅 예산이 제한적이다** | VM 두 대에 k3s를 올려 실시간과 배치 부하를 분리한다. 원인 설명은 배치 노드의 Ollama CPU에서 실행한다 |
 
 ## 아키텍처
 
-```mermaid
-flowchart LR
-  subgraph SRC[원천]
-    T[키움 실시간 체결]
-    C[콜렉터<br/>DART · 정책브리핑 · RSS · 일별 시세]
-  end
+- Kafka와 Flink가 체결에서 급변을 잡고, Django가 알림을 저장해 FCM으로 발송한다. 빠른 근거 생성 경로는 모델 호출과 분리한다.
+- 수집 DB의 기사·공시를 사건 그래프로 구성하고, Ollama의 Qwen이 상위 후보를 비교한다. 어드민의 데이터 웨어하우스에서 선택한 경로와 가능한 대안, 제외 사유를 검수할 수 있다.
+- 사건 관계 판정 모델은 도입 제안 단계다. 후보 검색과 관계 판정을 평가하고, 기준을 충족하면 기본값이 꺼진 섀도 모드에서 관측한다. [ADR 0065](https://github.com/Laattae/.github/blob/main/adr/0065-decision-model-for-event-relations.md)
 
-  subgraph CORE[core 노드 · 실시간 경로]
-    PG[(Postgres)]
-    DBZ[Debezium CDC]
-    K[(Kafka)]
-    IDX[indexer<br/>ES percolator 태깅]
-    FL[Flink<br/>종목별 임계 · 요인 분해]
-    ES[(Elasticsearch)]
-    DSP[alert-dispatcher<br/>Django · FCM 토픽 푸시]
-  end
-
-  subgraph BATCH[batch 노드 · 무거운 판단]
-    EX[explainer<br/>최근접 추론]
-    CW[cause-worker<br/>판정 · 종합 판단]
-    LLM[Ollama · llama.cpp]
-    AF[Airflow<br/>Spark 프로필 · 야간 재분석]
-    ML[(MLflow<br/>champion / challenger)]
-  end
-
-  APP([앱 · PWA])
-
-  C --> PG --> DBZ --> K
-  T --> K --> FL --> K
-  K --> IDX --> ES
-  K --> EX --> K
-  ES --> EX
-  K --> DSP --> APP
-  CW --> LLM
-  CW --> K
-  AF --> LLM
-  AF -. 종목 프로필 .-> K
-  ML -. 모델 · 프롬프트 .-> CW & AF
-```
-
-- **두 노드는 장애 영향의 크기로 나눴다.** core가 멈추면 서비스가 멈춘다. batch가 멈추면 추론이 늦어질 뿐, 감지와 첫 알림은 계속 나간다. LLM과 Spark가 실시간 경로의 CPU와 메모리를 빼앗지 않게 하는 것이 목적이다.
-- **알림은 두 단계다.** 첫 알림은 급변 직후 explainer의 최근접 추론을 싣는다(최대 5초 대기). 직접 자료로 확인되면 최종 추론으로 갱신한다. 같은 근거면 다시 알리지 않는다.
-- **멱등 키**(`종목:거래일:방향`, 칸 기록)로 at-least-once 전달에서도 한 번만 알린다.
+전체 구성도와 기술별 선택 이유는 [라때 아키텍처와 기술 선택 근거](https://github.com/Laattae/.github/blob/main/docs/tech-stack-rationale.md)에 있습니다.
 
 ## 핵심 결정
 
@@ -100,8 +62,8 @@ flowchart LR
 | 검색 | ES percolator로 들어오는 순간 태깅 | [0004](https://github.com/Laattae/.github/blob/main/adr/0004-percolator-tagging.md) |
 | 수집 | 콜렉터 단일 작성자 + Debezium CDC(이중 쓰기 없음) | [0008](https://github.com/Laattae/.github/blob/main/adr/0008-collector-single-writer-cdc.md) |
 | 배치 | Spark 종목 프로필 + Airflow 야간 DAG | [0006](https://github.com/Laattae/.github/blob/main/adr/0006-nightly-profiles-spark-airflow.md) |
-| 모델 | MLflow 별칭으로 교체·롤백, challenger는 그림자 실행 | [0029](https://github.com/Laattae/.github/blob/main/adr/0029-mlflow-cause-profiles.md), [0042](https://github.com/Laattae/.github/blob/main/adr/0042-llamacpp-disk-streaming-background-model.md) |
-| 추론 | 최근접 추론 → 최종 추론, 근거는 원인으로 쓴 자료만 + 관련도 | [0041](https://github.com/Laattae/.github/blob/main/adr/0041-likely-reason-first-push-and-synthesis.md), [0044](https://github.com/Laattae/.github/blob/main/adr/0044-nearest-and-final-inference.md) |
+| 모델 | Ollama에서 Qwen 실행, MLflow에서 프롬프트·실험 버전 관리 | [0029](https://github.com/Laattae/.github/blob/main/adr/0029-mlflow-cause-profiles.md), [0050](https://github.com/Laattae/.github/blob/main/adr/0050-retire-llamacpp-challenger.md) |
+| 추론 | 사건 그래프의 후보와 선행 경로를 비교하고, 원인과 검수 이력 저장 | [0053](https://github.com/Laattae/.github/blob/main/adr/0053-event-graph-for-cause.md), [0057](https://github.com/Laattae/.github/blob/main/adr/0057-data-warehouse-and-cause-review.md) |
 | 인프라 | GCP 2노드 k3s, Helm 차트 하나, Terraform(GCS state), Tailscale 전용 접속 | [0023](https://github.com/Laattae/.github/blob/main/adr/0023-two-nodes-core-batch.md), [0024](https://github.com/Laattae/.github/blob/main/adr/0024-k3s-helm.md), [0025](https://github.com/Laattae/.github/blob/main/adr/0025-terraform-remote-state-tailscale.md) |
 | 배포 | GitHub Actions 빌드(내용 기반 태그) → Artifact Registry → `helm upgrade --wait` | [0039](https://github.com/Laattae/.github/blob/main/adr/0039-build-images-in-github-actions.md), [0043](https://github.com/Laattae/.github/blob/main/adr/0043-faster-helm-rollout.md) |
 
@@ -125,4 +87,4 @@ flowchart LR
 - **지어내지 않는다.** 추론은 검색된 자료와 계산값으로만 쓴다. 단계(최근접/최종)를 늘 함께 보인다.
 - **중복을 남기지 않는다.** 모든 저장 단계는 자연키 유일 제약과 멱등 쓰기를 쓴다.
 - **바꿀 수 있게 기록한다.** 모델·프롬프트 변경은 MLflow로, 설계 변경은 ADR로 남긴다.
-- **정보 서비스다.** 종목 추천, 매수 신호, 목표가를 내지 않는다. 원천은 공식 Open API와 공공데이터, 사용자 입력뿐이다. 뉴스는 제목·요약·원문 링크만 쓴다.
+- **정보 서비스다.** 종목 추천, 매수 신호, 목표가를 내지 않는다. 공식 데이터와 뉴스·공시, 사용자 입력을 활용하고 근거의 출처와 원문 링크를 제공한다.
