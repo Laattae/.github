@@ -5,6 +5,12 @@
 - 범위: lattae-alert(explainer · cause-worker · 야간 재분석 · Django 푸시 · 디스패처), lattae-app(칩 · 배지 · 상세 · 약관)
 - 관련: [0041](0041-likely-reason-first-push-and-synthesis.md), [0042](0042-llamacpp-disk-streaming-background-model.md)
 
+## 먼저 읽기: 아래 결정에서 바뀐 것 (2026-12-23 확인)
+
+- 최근접 추론을 더 정확하게 만드는 일은 사건 그래프가 맡는다. 그래프가 찾은 이유도 늘 최근접 추론이다([0053](0053-event-graph-for-cause.md)).
+- 야간에는 champion 재분석 대신 이유가 빈 급변만 규칙으로 채운다.
+- 예전 문구로 남은 급변은 수동 DAG `lattae_nearest_repair`로 고친다(lattae-alert#44). LLM과 푸시는 쓰지 않는다.
+
 ## 맥락
 
 - 사람이 정한 원칙
@@ -99,9 +105,3 @@
   - 첫 알림 본문의 단계별 비율(이유 있음 / 대기 문구).
   - 최근접 추론과 최종 추론이 같은 자료였는지(`pushedReason`과 최종 근거의 일치율).
   - 첫 알림 지연(LevelMark의 received_at → 발송).
-
-## 이후 바뀐 것 (2026-12-23 확인)
-
-- 최근접 추론을 더 정확하게 만드는 일은 사건 그래프가 맡는다. 그래프가 찾은 이유도 늘 최근접 추론이다([0053](0053-event-graph-for-cause.md)).
-- 야간에는 champion 재분석 대신 이유가 빈 급변만 규칙으로 채운다.
-- 예전 문구로 남은 급변은 수동 DAG `lattae_nearest_repair`로 고친다(lattae-alert#44). LLM과 푸시는 쓰지 않는다.

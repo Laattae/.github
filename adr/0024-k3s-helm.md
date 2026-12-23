@@ -4,6 +4,10 @@
 - 날짜: 2026-12-18
 - 범위: Infra, lattae-alert
 
+## 먼저 읽기: 아래 결정에서 바뀐 것 (2026-12-23 확인)
+
+- 이미지는 core가 아니라 GitHub Actions에서 빌드해 Artifact Registry에 올린다([0039](0039-build-images-in-github-actions.md)). Argo CD는 도입하지 않았고, Actions가 서버의 배포 스크립트를 실행한다.
+
 ## 맥락
 
 로컬에서는 docker compose로 스택 전체를 돌려 왔다. 서버가 두 대가 되면서(→ 0023) compose로는 서버 간 주소, Kafka listener, 포트 개방, 배포 스크립트를 서버마다 손으로 맞춰야 한다. 실제 운영 방식에 가까운 경험(선언형 배포, 자동 재시작, 롤백)도 얻고 싶었다. 운영 기간은 2주라 옮기는 데 1~2주를 쓸 수는 없었다.
@@ -33,7 +37,3 @@
 - 첫 배포에서 리소스 49개가 떴고 파드 17개가 정상 동작했다. 수집 → CDC → 색인 → 검색까지 끝까지 흐르는 것을 확인했다.
 - `helm --wait`는 처음에 두 곳에서 멈췄다. 첫 소비자를 기다리는 PVC, 그리고 TTL로 먼저 지워진 Job 때문이다. Airflow가 공유 PVC를 붙이게 하고 Job TTL을 없애 고쳤다.
 - 사설 레지스트리는 인증이 없고 core와 수명을 같이한다. CI/CD를 붙일 때 Artifact Registry(GitHub OIDC로 키 없이 push)와 Argo CD로 바꾼다.
-
-## 이후 바뀐 것 (2026-12-23 확인)
-
-- 이미지는 core가 아니라 GitHub Actions에서 빌드해 Artifact Registry에 올린다([0039](0039-build-images-in-github-actions.md)). Argo CD는 도입하지 않았고, Actions가 서버의 배포 스크립트를 실행한다.

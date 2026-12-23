@@ -5,6 +5,12 @@
 - 범위: lattae-alert(realtime), lattae-collector, Infra, MLflow `lattae-cause`
 - 관련: [0044](0044-nearest-and-final-inference.md), [0047](0047-cause-confirmation-and-nightly-correction.md)(확정 기준), [0050](0050-retire-llamacpp-challenger.md)
 
+## 먼저 읽기: 아래 결정에서 바뀐 것 (2026-12-23 확인)
+
+- **결정 2**: 12/22 중간 집계에서 `cause-v2-group`을 올릴 근거가 없었고([0054](0054-cause-inference-history.md)), 야간 비교는 사건 그래프를 켜면서 멈췄다([0053](0053-event-graph-for-cause.md)).
+- **결정 4**: LG에너지솔루션 피드는 운영 서버에서 403이라 뺐다(lattae-collector#8).
+- 출처는 그 뒤 [0055](0055-theme-media-sources.md)에서 넓혔다.
+
 ## 맥락
 
 "기사 출처를 늘려 근거를 불리자"는 제안이 있었다. 먼저 2026-12-21 급변 158건을 재 봤다.
@@ -37,9 +43,3 @@
 - 업종 확정 조건을 통과할 수 있는 급변은 81건이고, 그중 48건은 직접 자료가 없다. 실제 확정 수와 정확도는 challenger 결과로 본다.
 - champion 승격 기준: 새로 확정된 건을 사람이 표본으로 읽어 80% 이상이 맞고, 직접 자료로 확정하던 건을 잃지 않을 것. 승격하면 장중 워커에도 같은 기준을 붙인다.
 - 못 한 것: 증권사 리포트 원문, 해외 지수·원자재 시세. 재사용이 허용된 무료 공식 피드를 찾지 못했다.
-
-## 이후 바뀐 것 (2026-12-23 확인)
-
-- **결정 2**: 12/22 중간 집계에서 `cause-v2-group`을 올릴 근거가 없었고([0054](0054-cause-inference-history.md)), 야간 비교는 사건 그래프를 켜면서 멈췄다([0053](0053-event-graph-for-cause.md)).
-- **결정 4**: LG에너지솔루션 피드는 운영 서버에서 403이라 뺐다(lattae-collector#8).
-- 출처는 그 뒤 [0055](0055-theme-media-sources.md)에서 넓혔다.

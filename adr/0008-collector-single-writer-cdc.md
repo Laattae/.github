@@ -4,6 +4,10 @@
 - 날짜: 2026-11-14
 - 범위: lattae-collector, lattae-alert
 
+## 먼저 읽기: 아래 결정에서 바뀐 것 (2026-12-23 확인)
+
+- 공시 본문은 목록보다 늦게 채워진다. 수정은 CDC로 넘기지 않으므로, 본문은 원인 판단 쪽이 수집 DB에서 직접 읽는다([0038](0038-cause-worker-decision-and-llm.md), [0054](0054-cause-inference-history.md)).
+
 ## 맥락
 
 lattae-collector는 "적재 테이블에 쓰는 서비스는 이 수집기뿐"이라는 원칙을 갖고 있다. 그런데 lattae-alert의 `doc-collector`가 DART와 한경 RSS를 따로 긁고 있었다. 같은 API를 두 곳에서 부르면 호출 한도를 나눠 쓰고, 원천 목록과 이용 조건(license, display_allowed) 관리가 갈라진다.
@@ -31,7 +35,3 @@ lattae-collector는 "적재 테이블에 쓰는 서비스는 이 수집기뿐"�
 
 - 콜렉터 코드에는 알림 관련 코드가 없다. 콜렉터 DB 저장부터 ES 태깅까지 1.6초였다(로컬 측정).
 - 구성 요소가 늘었다(collector-db, Kafka Connect). 콜렉터 DB가 다른 기기에 있게 되면 커넥터 주소만 바꾸고, 네트워크는 Tailscale 같은 사설망으로 잇는다.
-
-## 이후 바뀐 것 (2026-12-23 확인)
-
-- 공시 본문은 목록보다 늦게 채워진다. 수정은 CDC로 넘기지 않으므로, 본문은 원인 판단 쪽이 수집 DB에서 직접 읽는다([0038](0038-cause-worker-decision-and-llm.md), [0054](0054-cause-inference-history.md)).

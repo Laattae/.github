@@ -4,6 +4,12 @@
 - 날짜: 2026-12-19
 - 범위: lattae-alert, Infra
 
+## 먼저 읽기: 아래 결정에서 바뀐 것 (2026-12-23 확인)
+
+- 관리하는 프롬프트가 늘었다: 장 전 카드 2개, 종합 판단([0041](0041-likely-reason-first-push-and-synthesis.md)), 사건 추출과 이유 고르기([0053](0053-event-graph-for-cause.md)).
+- `lattae-cause`의 champion/challenger 야간 비교는 사건 그래프를 켜면서 멈췄다([0053](0053-event-graph-for-cause.md)). 지금 상태는 [0054](0054-cause-inference-history.md)에 있다.
+- MLflow는 tailnet 전용 주소로도 볼 수 있다([0031](0031-ops-consoles-tailnet-only.md)).
+
 ## 맥락
 
 급변 원인 설명 LLM(→ 0027)을 바꾸기가 어려웠다.
@@ -40,9 +46,3 @@
 - challenger를 켜면 야간 LLM 시간이 최대 10건분 늘어난다(CPU 건당 30초~1분 반).
 - MLflow UI에는 인증이 없다. 클러스터 밖으로 열지 않고 port-forward로만 쓴다.
 - 실시간 설명(`template`)은 규칙 기반이라 이 경로와 무관하다. `explainer.py`가 LLM을 부르게 되면 같은 프로필을 쓴다.
-
-## 이후 바뀐 것 (2026-12-23 확인)
-
-- 관리하는 프롬프트가 늘었다: 장 전 카드 2개, 종합 판단([0041](0041-likely-reason-first-push-and-synthesis.md)), 사건 추출과 이유 고르기([0053](0053-event-graph-for-cause.md)).
-- `lattae-cause`의 champion/challenger 야간 비교는 사건 그래프를 켜면서 멈췄다([0053](0053-event-graph-for-cause.md)). 지금 상태는 [0054](0054-cause-inference-history.md)에 있다.
-- MLflow는 tailnet 전용 주소로도 볼 수 있다([0031](0031-ops-consoles-tailnet-only.md)).
