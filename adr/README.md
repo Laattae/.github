@@ -72,6 +72,7 @@
 | [0063](0063-user-threshold-alerts.md) | 급변 알림은 사용자가 종목마다 정한 등락률을 넘을 때 보낸다 | 승인 | lattae-alert, lattae-api, lattae-app |
 | [0064](0064-event-relation-rules-not-model.md) | 사건 병합과 연결에 제목·본문 닮음을 확인한다 | 승인 | lattae-alert |
 | [0065](0065-decision-model-for-event-relations.md) | 공시 근거와 후보 검색을 보강하고 사건 관계 판정 모델을 평가한다 | 제안 | lattae-collector, lattae-alert, Infra |
+| [0066](0066-ask-related-not-follow-up.md) | 관계 모델에는 후속 대신 관련 여부를 묻고, 먼저 기록만 한다 | 제안 | lattae-alert |
 
 ## 새 ADR 쓰는 법
 
