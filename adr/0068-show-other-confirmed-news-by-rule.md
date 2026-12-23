@@ -1,6 +1,6 @@
 # 0068. 여러 원인은 모델에 엮게 하지 않고, 확정된 다른 소식을 규칙으로 함께 보여준다
 
-- 상태: 승인. lattae-alert에 PR, 배포 전
+- 상태: 승인(lattae-alert#66 머지, 2026-12-23 배포)
 - 날짜: 2026-12-23
 - 관련: [0053 사건 그래프](0053-event-graph-for-cause.md), [0066 관계 모델](0066-ask-related-not-follow-up.md), [0067 직접 말한 이유 우선](0067-prefer-stated-reason-over-model-pick.md)
 

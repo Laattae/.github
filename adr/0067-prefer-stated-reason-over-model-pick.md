@@ -1,6 +1,6 @@
 # 0067. 이유를 직접 말한 기사가 있으면 큐웬의 선택보다 앞세운다
 
-- 상태: 승인. lattae-alert에 PR, 배포 전
+- 상태: 승인(lattae-alert#64 머지, 2026-12-23 배포)
 - 날짜: 2026-12-23
 - 관련: [0053 사건 그래프](0053-event-graph-for-cause.md), [0054 원인 추론 변천](0054-cause-inference-history.md)
 

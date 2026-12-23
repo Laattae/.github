@@ -1,6 +1,6 @@
 # 0057. 급변 판단의 재료와 결과를 웨어하우스로 쌓고, 어드민에서 사람이 검수한다
 
-- 상태: 승인(lattae-alert#54 · #58 · #60, lattae-api#16 · #18, lattae-admin#9 · #11~#15 머지)
+- 상태: 승인(lattae-alert#54 · #58 · #60, lattae-api#16 · #18, lattae-admin#9 · #11~#16 머지)
 - 날짜: 2026-12-23
 - 범위: lattae-alert, lattae-api, lattae-admin
 - 관련: [0053](0053-event-graph-for-cause.md)(사건 그래프), [0054](0054-cause-inference-history.md)(추론 변화 기록), [0058](0058-admin-console-real-data-only.md)(어드민)
@@ -39,6 +39,8 @@
 6. **사용자 반응은 합계만 어드민에 준다.** 회원 정보는 내보내지 않는다. 평가는 사람마다 마지막 것만 센다.
 
 7. **경로의 선행 사건에는 판단 시점에 알 수 있던 자료만 쓴다.** 접수일보다 늦게 발견한 공시나 후행 사건은 제외한다. 원인 판단에 제공하는 선행 문맥은 최대 두 갈래, 갈래당 네 단계다. 같은 주체·종류에서 실제 단계가 진행된 경우에만 경로 가점을 준다. [Alert #57](https://github.com/Laattae/lattae-alert/pull/57)
+
+8. **급변 상세의 사건 그래프는 한 장으로 그린다**(lattae-admin#16, lattae-alert#67). 후보마다 접혀 있던 그림을 대신한다. 급변을 뿌리로 최종 원인과 후보, 앞선 사건이 차례로 펼쳐진다. 고른 이유, 함께 볼 소식, 고르지 않은 후보를 선과 글자로 구분한다. 여기의 '단계'는 시간상 앞선 순서이고 웨어하우스 레벨([0069](0069-warehouse-levels-and-one-article-one-event.md))과 다르다.
 
 ## 검토한 대안
 
