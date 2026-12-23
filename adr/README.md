@@ -76,6 +76,7 @@
 | [0067](0067-prefer-stated-reason-over-model-pick.md) | 이유를 직접 말한 기사가 있으면 큐웬의 선택보다 앞세우고, 잘린 문장을 근거로 쓰지 않는다 | 승인 | lattae-alert |
 | [0068](0068-show-other-confirmed-news-by-rule.md) | 여러 원인을 모델이 엮게 하지 않고, 확정된 다른 소식을 규칙으로 함께 보여준다 | 승인 | lattae-alert |
 | [0069](0069-warehouse-levels-and-one-article-one-event.md) | 웨어하우스를 기사 · 사건 · 이야기 · 업종 네 레벨로 정리하고, 기사 하나는 사건 하나에만 넣는다 | 승인 | lattae-alert · lattae-api · lattae-admin |
+| [0070](0070-article-cards-and-keep-word-merge.md) | 레벨 0에 기사별 카드를 저장하고, 기사를 합치는 규칙은 바꾸지 않는다 | 승인 | lattae-alert · lattae-admin |
 | [0071](0071-filter-promotional-news.md) | 홍보 기사는 제목 규칙과 큐웬 분류로 급변 이유 후보에서 뺀다 | 승인 | lattae-alert |
 | [0072](0072-separate-warehouse-from-cause-service.md) | 웨어하우스를 구축하는 일과 급변 이유를 찾는 서비스를 나눠 보고, 따로 평가한다 | 승인 | lattae-alert, Infra |
 
