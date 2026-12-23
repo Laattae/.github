@@ -47,7 +47,7 @@
 | [0037](0037-server-side-recommendation.md) | 서버 사이드 추천은 학습·서빙·평가를 한 서비스에 두고, 랭킹은 v2에서 v3로 A/B로 바꾼다 | 승인 | lattae-recommend, lattae-api, lattae-app |
 | [0038](0038-cause-worker-decision-and-llm.md) | 장중 원인 확인은 뒤에서 한다: 판정 모델은 기록만, 확정은 검증을 통과한 Qwen만 | 승인 | lattae-alert, lattae-collector, Infra |
 | [0039](0039-build-images-in-github-actions.md) | 운영 이미지는 GitHub Actions에서 빌드해 Artifact Registry에 올린다 | 승인 | Infra |
-| [0040](0040-app-theme-status-and-feed-cache.md) | 홈 관심 테마 현황(수급 · 추이 포함)은 시장 공통 API로 받고, 피드 그리드는 메모리 캐시로 다시 그린다 | 승인 | lattae-alert, lattae-app |
+| [0040](0040-app-theme-status-and-feed-cache.md) | 홈 관심 테마 현황은 시장 공통 API로 받고, 피드 그리드는 메모리 캐시로 다시 그린다 | 승인 | lattae-alert, lattae-app |
 | [0041](0041-likely-reason-first-push-and-synthesis.md) | 첫 알림에 사전 정리한 유력한 이유를 싣고, 장중에는 여러 신호를 종합해 다듬는다 | 승인 | lattae-alert, lattae-collector, Infra |
 | [0042](0042-llamacpp-disk-streaming-background-model.md) | 백그라운드 판단은 llama.cpp로 큰 MoE 모델을 디스크에서 읽어 돌리고, 모델 선택은 MLflow 별칭으로 한다 | 대체됨 (→ 0050) | lattae-alert, Infra |
 | [0043](0043-faster-helm-rollout.md) | 배포 대기를 줄인다: 워커는 바로 끝나고, Airflow는 이미지가 바뀌어도 다시 뜨지 않는다 | 승인 | Infra, lattae-alert |
@@ -70,15 +70,16 @@
 | [0061](0061-evidence-rss-inference-only.md) | 언론사 · 기관 RSS는 제목과 요약만 추론용으로 받고, 게시 시각이 분명한 자료만 확정에 쓴다 | 승인 | lattae-collector, lattae-alert, Infra |
 | [0062](0062-google-login-and-account-portfolio.md) | 로그인은 Firebase 구글 계정으로 하고, 포트폴리오는 계정별로 서버 DB에 둔다 | 승인 | lattae-api, lattae-app |
 | [0063](0063-user-threshold-alerts.md) | 급변 알림은 사용자가 종목마다 정한 등락률을 넘을 때 보낸다 | 승인 | lattae-alert, lattae-api, lattae-app |
-| [0064](0064-event-relation-rules-not-model.md) | 사건 병합과 연결에 제목·본문 닮음을 확인한다 | 승인 | lattae-alert |
-| [0065](0065-decision-model-for-event-relations.md) | 공시 근거와 후보 검색을 보강하고 사건 관계 판정 모델을 평가한다 | 제안 | lattae-collector, lattae-alert, Infra |
-| [0066](0066-ask-related-not-follow-up.md) | 규칙이 놓친 앞 소식만 관계 모델(d3.1-nano)에 CPU로 묻고 급변 판단에 관련 소식으로 보인다 | 승인 | lattae-alert, Infra |
-| [0067](0067-prefer-stated-reason-over-model-pick.md) | 이유를 직접 말한 기사가 있으면 큐웬의 선택보다 앞세우고, 잘린 문장을 근거로 쓰지 않는다 | 승인 | lattae-alert |
-| [0068](0068-show-other-confirmed-news-by-rule.md) | 여러 원인을 모델이 엮게 하지 않고, 확정된 다른 소식을 규칙으로 함께 보여준다 | 승인 | lattae-alert |
+| [0064](0064-event-relation-rules-not-model.md) | 사건 관계는 모델 대신 닮음 규칙으로 가린다 | 승인 | lattae-alert |
+| [0065](0065-decision-model-for-event-relations.md) | 사건 관계 판정 모델은 후보 검색과 분리해 평가한다 | 대체됨 (→ 0066) | lattae-collector, lattae-alert, Infra |
+| [0066](0066-ask-related-not-follow-up.md) | 규칙이 놓친 앞 소식만 관계 모델(d3.1-nano)에 묻고, 급변 판단에 '관련 소식'으로 보여 준다 | 승인 | lattae-alert, Infra |
+| [0067](0067-prefer-stated-reason-over-model-pick.md) | 이유를 직접 말한 기사가 있으면 큐웬의 선택보다 앞세운다 | 승인 | lattae-alert |
+| [0068](0068-show-other-confirmed-news-by-rule.md) | 여러 원인은 모델에 엮게 하지 않고, 확정된 다른 소식을 규칙으로 함께 보여준다 | 승인 | lattae-alert |
 | [0069](0069-warehouse-levels-and-one-article-one-event.md) | 웨어하우스를 기사 · 사건 · 이야기 · 업종 네 레벨로 정리하고, 기사 하나는 사건 하나에만 넣는다 | 승인 | lattae-alert · lattae-api · lattae-admin |
 | [0070](0070-article-cards-and-keep-word-merge.md) | 레벨 0에 기사별 카드를 저장하고, 기사를 합치는 규칙은 바꾸지 않는다 | 승인 | lattae-alert · lattae-admin |
 | [0071](0071-filter-promotional-news.md) | 홍보 기사는 제목 규칙과 큐웬 분류로 급변 이유 후보에서 뺀다 | 승인 | lattae-alert |
 | [0072](0072-separate-warehouse-from-cause-service.md) | 웨어하우스를 구축하는 일과 급변 이유를 찾는 서비스를 나눠 보고, 따로 평가한다 | 승인 | lattae-alert, Infra |
+| [0073](0073-check-live-detection-with-daily-ticks.md) | 하루치 체결을 Spark로 다시 계산해 실시간 급변 감지를 점검한다 | 제안 | lattae-alert |
 
 ## 새 ADR 쓰는 법
 

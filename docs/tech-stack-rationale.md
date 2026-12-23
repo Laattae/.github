@@ -68,32 +68,42 @@ flowchart LR
 
 | 기술 | 현재 역할 | 선택 이유와 트레이드오프 |
 | --- | --- | --- |
-| **Spark** | 일별 가격으로 종목별 변동 기준선과 시장·테마 요인용 프로필을 만든다. 검증한 프로필을 Kafka와 ES에 반영한다. | 장기간의 시세를 쓰는 계산을 실시간 체결과 분리한다. 현재 규모에서는 단일 프로세스 배치도 가능하다. 분리된 입력·출력과 재실행 가능한 데이터 작업이 더 중요했다. [ADR 0006](../adr/0006-nightly-profiles-spark-airflow.md) |
+| **Spark** | 일별 가격으로 종목별 변동 기준선과 시장·테마 요인용 프로필을 만든다. 검증한 프로필을 Kafka와 ES에 반영한다. 장이 끝나면 하루치 체결로 1분봉을 남기고, 실시간 감지가 놓치거나 잘못 낸 급변을 찾는다(PR 단계). | 장기간의 시세를 쓰는 계산을 실시간 체결과 분리한다. 현재 규모에서는 단일 프로세스 배치도 가능하다. 분리된 입력·출력과 재실행 가능한 데이터 작업이 더 중요했다. [ADR 0006](../adr/0006-nightly-profiles-spark-airflow.md) · [0073](../adr/0073-check-live-detection-with-daily-ticks.md) |
 | **Airflow** | 장 마감 후 작업의 의존성·검증·재시도·이력과 백업을 관리한다. 운영의 그래프 모드에서는 야간 설명 작업이 빈 이유를 룰로 채우는 경로를 사용한다. | 프로필 산출과 검증·배포 순서를 개별 cron으로 맞추는 비용이 커진다. 배치 작업은 작업별로 실행되고 실시간 감지와 분리된다. 12월 23일에 Airflow 배포가 Ready임을 확인했다. Ready 상태와 개별 DAG 실행 성공은 다른 지표다. [ADR 0006](../adr/0006-nightly-profiles-spark-airflow.md) · [0053](../adr/0053-event-graph-for-cause.md) |
 | **Ollama + Qwen** | 배치 노드 CPU에서 사건 추출, 후보 선택, 장 전 카드 등 모델 호출을 제공한다. | 비용과 메모리 제약에서 같은 런타임을 공유하되, 모델이 오래 걸려도 발송 경로는 이어져야 한다. llama.cpp로 큰 MoE 모델을 디스크에서 읽은 시험은 표본에서 유효한 개선을 확인하지 못했고 지연이 컸다. 해당 서버와 비교 별칭은 운영에서 내렸다. [ADR 0027](../adr/0027-llm-on-batch-cpu.md) · [0050](../adr/0050-retire-llamacpp-challenger.md) |
 | **MLflow** | 원인 설명 프로필의 버전·별칭과 실험 지표를 관리한다. 기존 모델과 비교 후보를 구분하고 어떤 프롬프트를 썼는지 확인할 수 있다. | 배포 파일만 보면 실험 결과나 전환 효과를 재현하기 어렵다. 추론 런타임과 실험 기록을 분리하고, 레지스트리 조회가 실패할 때 코드 기본값을 사용한다. [ADR 0029](../adr/0029-mlflow-cause-profiles.md) · [0054](../adr/0054-cause-inference-history.md) |
 | **서비스 PostgreSQL + 운영 어드민** | 알림 단계 지연, FCM 결과, 사건과 근거, 선택·대안 경로·탈락 사유, 모델·프롬프트, 검수, 수집·저장 용량과 급변 뒤 시세를 담는다. | 한 급변의 판단과 운영 관측을 연결하려고 기존 데이터베이스의 테이블과 조회 API를 활용한다. 실제 데이터가 없으면 결측을 표시한다. 사후 수익률은 회고 지표로 남긴다. [ADR 0057](../adr/0057-data-warehouse-and-cause-review.md) · [0059](../adr/0059-move-test-and-stage-latency.md) |
 
-## 급변 원인 판정 모델 도입 구조
+## 사건 관계 모델
 
-**상태는 제안이며 로컬 실험을 마쳤다.** 운영에서 Qwen이 하는 일은 사건 추출과 최종 원인 후보 선택이다. 도입을 검토하는 판정 모델은 두 사건의 관계만 분류한다. 행사 재보도와 같은 사업의 실제 승인·집행을 구분하는 일이 목표다. Alert 기본 브랜치에는 상투어를 줄이고 제목·본문 닮음을 확인하는 규칙과 오프라인 실험 도구가 추가됐다. [ADR 0064](../adr/0064-event-relation-rules-not-model.md) · [ADR 0065](../adr/0065-decision-model-for-event-relations.md)
+규칙이 앞 소식과 잇지 못한 기사만 관계 모델에 묻는다. 2026-12-23부터 운영에서 돈다. [ADR 0066](../adr/0066-ask-related-not-follow-up.md)
 
 ```mermaid
 flowchart LR
-    docs[기존 기사와 원공시·정정공시] --> provenance[원문·참조·판단 시점 확인]
-    provenance --> search[선행 사건 후보 검색]
-    search --> direct[명시적 원공시와 계약 참조 룰]
-    search --> model[모호한 쌍만 판정 모델]
-    direct --> shadow[섀도 기록과 검수]
-    model --> shadow
-    shadow -. 승인 후 제한 적용 .-> edge[검증된 선행 사건 간선]
-    edge -. 시간·범위 검증 .-> live[기존 급변 원인 선택]
+    news[새 사건] --> rule{규칙이 앞 사건과 이었나}
+    rule -->|이음| link[(사건 연결)]
+    rule -->|못 이음| like[닮은 앞 사건 최대 3개]
+    like --> model[d3.1-nano + 판정층 · core CPU]
+    model -->|관련 있음| rel[(관련 소식)]
+    link --> judge[급변 판단 입력]
+    rel --> judge
 ```
 
-- **후보 검색**에서 원공시 접수번호와 같은 발행 주체를 먼저 확인하고, 필요한 정정공시와 늦게 확보한 원문을 보강한다. 후보에 들지 못한 문서는 관계 모델이 판정할 수 없으므로 검색 재현율과 간선 판정 성능을 각각 측정한다.
-- **판정**은 `follow_up`, `same_event`, `separate`, `insufficient` 중 하나다. 검증된 새 단계가 있는 `follow_up`만 방향 간선 후보가 된다. 실제로 알려진 시각과 문서 리비전을 확인하고, 같은 날짜라도 선후 관계가 확인되지 않으면 보류한다. 같은 사건의 재보도는 근거 후보로 활용할 수 있다.
-- **운영 격리**는 기본값이 꺼진 섀도 모드, 제한된 큐·시간·호출량, 버전이 있는 관측 기록으로 한다. 모델 실패 시 기존 경로를 계속 사용한다. 실제 간선 적용 전에는 기존 대비 오연결, 회복한 후속, 원인 선택 변화, 처리량을 나란히 검토한다.
-- **모델 선택**은 로컬에서 확인한 품질과 비용을 함께 본다. 47쌍에서 룰은 후속 1/7·오연결 4건, laya-ko 4지선다는 2/7·오연결 1건이었다. Laya 지연 P95는 3.32초였고 후보 검색을 포함하면 적중한 후속은 1건이었다. d3.1-nano는 CPU에서 한 쌍당 약 71~139초가 걸려 4쌍으로 중단했다. 후속 556쌍 실험에서 laya-ko 판정 헤드 재학습은 정밀도 15%, 검색 특징 결합은 20%, 시간순 평가에서는 8%였다. 별도의 AI 라벨 표본이며 사람 검수와 Linux 운영 성능은 확인이 필요하다. 검색·원문 보강 뒤 검수 데이터를 확보해 재평가한다. [ADR 0064](../adr/0064-event-relation-rules-not-model.md) [laya-ko 학습 코드](https://github.com/2nugu/laya-ko-decision-onnx/blob/ac5933b504a18bedf697deff6c61282dbf204b8c/scripts/train.py) · [d3.1-nano 모델 카드](https://huggingface.co/vllm-sr/d3.1-nano)
+- 모델은 "관련 있는가"만 답한다. 후속 보도와 재보도는 잘 가리지 못해서 사건의 앞뒤 줄기와 후보 점수에는 넣지 않는다.
+- AI가 라벨을 붙인 표본에서 판정층을 더한 모델이 이은 95쌍 중 94쌍이 관련 있었다(정밀도 99%, 재현율 77%). 사람이 검수한 값이 아니다.
+- 운영 core 노드에서 한 쌍에 약 10.5초, 메모리 약 4.3GiB를 쓴다. 다른 프로세스라서 느리거나 꺼져도 원인 판단은 기다리지 않는다.
+- 앞선 시험에서는 laya-ko와 d3.1-nano로 후속 보도를 직접 가리려 했고 기준에 못 미쳤다. 과정은 [ADR 0064](../adr/0064-event-relation-rules-not-model.md)와 [0065](../adr/0065-decision-model-for-event-relations.md)에 있다.
+
+## 웨어하우스와 급변 이유 찾기는 다른 일이다
+
+기사를 정리해 쌓는 일(웨어하우스)과 급변 하나의 이유를 찾는 일(서비스)을 나눠 보고 따로 평가한다. 지금은 `event-graph-worker` 하나가 둘 다 한다. [ADR 0072](../adr/0072-separate-warehouse-from-cause-service.md)
+
+| 레벨 | 담는 것 | 만드는 방법 |
+| --- | --- | --- |
+| 0 기사 | 기사별 카드(무슨 일, 종류, 주체, 근거 문장) | Qwen이 정해진 형식으로 뽑는다. [ADR 0070](../adr/0070-article-cards-and-keep-word-merge.md) |
+| 1 사건 | 같은 일을 다룬 기사 묶음 | 제목·본문 닮음 규칙 |
+| 2 이야기 | 이어지는 사건 묶음 | 규칙 연결과 관계 모델 |
+| 3 업종 | 사건의 업종 분류 | 종목과 업종 사전 |
 
 ## 앱·어드민·추천을 연결하는 기술
 
@@ -109,7 +119,7 @@ flowchart LR
 
 | 기술 | 현재 역할 | 선택 이유와 트레이드오프 |
 | --- | --- | --- |
-| **GCP VM 두 대 + k3s + Helm** | core는 Kubernetes 컨트롤 플레인과 Kafka·Flink·DB·검색·주요 웹 서비스를 맡고, batch는 Airflow와 Ollama, 사건 그래프 워커를 맡는다. Helm에서 리소스 요청·상한, 스케줄링, 준비 검사와 활성 플래그를 관리한다. | CPU 모델과 Spark 부하를 실시간 감지·발송에서 격리한다. GKE 같은 관리형 서비스에 비해 비용을 통제하기 쉽지만, core와 단일 상태 서비스는 별도 고가용성 구성이 필요하다. [ADR 0022](../adr/0022-cloud-gcp-trial.md) · [0023](../adr/0023-two-nodes-core-batch.md) · [0024](../adr/0024-k3s-helm.md) |
+| **GCP VM 두 대 + k3s + Helm** | core는 Kubernetes 컨트롤 플레인과 Kafka·Flink·DB·검색·주요 웹 서비스를 맡고, batch는 Airflow와 Ollama, 사건 그래프 워커를 맡는다. 관계 모델은 CPU 여유가 있는 core에 둔다. Helm에서 리소스 요청·상한, 스케줄링, 준비 검사와 활성 플래그를 관리한다. | CPU 모델과 Spark 부하를 실시간 감지·발송에서 격리한다. GKE 같은 관리형 서비스에 비해 비용을 통제하기 쉽지만, core와 단일 상태 서비스는 별도 고가용성 구성이 필요하다. [ADR 0022](../adr/0022-cloud-gcp-trial.md) · [0023](../adr/0023-two-nodes-core-batch.md) · [0024](../adr/0024-k3s-helm.md) |
 | **Terraform + GCS state + Tailscale** | VPC, 방화벽, VM, 저장·백업, 인프라 상태를 코드로 관리한다. 원격 state는 GCS에 두고 운영 노드와 관리 도구 접속은 tailnet으로 제한한다. | 환경을 재현하고 적용 전에 변경을 검토한다. 원격 상태의 일관성을 관리하며, 공인 SSH 개방 없이 팀 운영 접근을 제공한다. [ADR 0025](../adr/0025-terraform-remote-state-tailscale.md) · [0031](../adr/0031-ops-consoles-tailnet-only.md) · [인프라 다이어그램](https://github.com/Laattae/Infra/blob/main/docs/diagrams/terraform-gcp.drawio) |
 | **Traefik + cert-manager** | 공개 앱과 API의 도메인·HTTPS 진입을 라우팅하고 인증서를 갱신한다. 내부 서비스는 클러스터 Service로 연결한다. | k3s의 ingress를 사용해 VM 규모에서 라우팅과 인증서를 선언적으로 관리한다. [ADR 0024](../adr/0024-k3s-helm.md) |
 | **GitHub Actions + Artifact Registry + Helm** | 외부 러너에서 바뀐 이미지를 빌드하고 레지스트리에 저장한다. 배포는 tailnet을 통해 Helm으로 적용하고 소요 시간을 어드민에 기록한다. | 운영 노드와 빌드의 CPU·디스크 경합을 줄인다. 소스 기반 이미지 태그와 Helm 리비전으로 무엇이 배포됐는지 추적하고 복구할 수 있다. [ADR 0034](../adr/0034-deploy-stage-timings.md) · [0039](../adr/0039-build-images-in-github-actions.md) · [0043](../adr/0043-faster-helm-rollout.md) |

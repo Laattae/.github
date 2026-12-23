@@ -48,8 +48,9 @@
 ## 아키텍처
 
 - Kafka와 Flink가 체결에서 급변을 잡고, Django가 알림을 저장해 FCM으로 발송한다. 빠른 근거 생성 경로는 모델 호출과 분리한다.
-- 수집 DB의 기사·공시를 사건 그래프로 구성하고, Ollama의 Qwen이 상위 후보를 비교한다. 어드민의 데이터 웨어하우스에서 선택한 경로와 가능한 대안, 제외 사유를 검수할 수 있다.
-- 사건 관계 판정 모델은 도입 제안 단계다. 후보 검색과 관계 판정을 평가하고, 기준을 충족하면 기본값이 꺼진 섀도 모드에서 관측한다. [ADR 0065](https://github.com/Laattae/.github/blob/main/adr/0065-decision-model-for-event-relations.md)
+- 수집 DB의 기사·공시를 기사 → 사건 → 이야기 → 업종 네 레벨의 웨어하우스로 정리하고, 사건 사이를 이어 사건 그래프를 만든다. [ADR 0069](https://github.com/Laattae/.github/blob/main/adr/0069-warehouse-levels-and-one-article-one-event.md)
+- 급변이 나면 규칙이 그래프에서 후보를 추리고 Ollama의 Qwen이 하나를 고르거나 고르지 않는다. 어드민에서 선택한 경로와 대안, 제외 사유를 검수할 수 있다.
+- 규칙이 잇지 못한 앞 소식은 관계 모델(d3.1-nano)이 CPU로 확인해 급변 판단에 관련 소식으로 보여 준다. [ADR 0066](https://github.com/Laattae/.github/blob/main/adr/0066-ask-related-not-follow-up.md)
 
 전체 구성도와 기술별 선택 이유는 [라때 아키텍처와 기술 선택 근거](https://github.com/Laattae/.github/blob/main/docs/tech-stack-rationale.md)에 있습니다.
 
@@ -61,7 +62,7 @@
 | 감지 | Flink 상태형 처리: 종목별 임계, debounce, 테마 단위 요인 분해 | [0002](https://github.com/Laattae/.github/blob/main/adr/0002-flink-move-detection.md), [0003](https://github.com/Laattae/.github/blob/main/adr/0003-factor-decomposition-and-escalation.md) |
 | 검색 | ES percolator로 들어오는 순간 태깅 | [0004](https://github.com/Laattae/.github/blob/main/adr/0004-percolator-tagging.md) |
 | 수집 | 콜렉터 단일 작성자 + Debezium CDC(이중 쓰기 없음) | [0008](https://github.com/Laattae/.github/blob/main/adr/0008-collector-single-writer-cdc.md) |
-| 배치 | Spark 종목 프로필 + Airflow 야간 DAG | [0006](https://github.com/Laattae/.github/blob/main/adr/0006-nightly-profiles-spark-airflow.md) |
+| 배치 | Spark로 종목별 급변 기준을 계산하고, 하루치 체결로 실시간 감지를 다시 점검한다. Airflow가 돌린다 | [0006](https://github.com/Laattae/.github/blob/main/adr/0006-nightly-profiles-spark-airflow.md), [0073](https://github.com/Laattae/.github/blob/main/adr/0073-check-live-detection-with-daily-ticks.md) |
 | 모델 | Ollama에서 Qwen 실행, MLflow에서 프롬프트·실험 버전 관리 | [0029](https://github.com/Laattae/.github/blob/main/adr/0029-mlflow-cause-profiles.md), [0050](https://github.com/Laattae/.github/blob/main/adr/0050-retire-llamacpp-challenger.md) |
 | 추론 | 사건 그래프의 후보와 선행 경로를 비교하고, 원인과 검수 이력 저장 | [0053](https://github.com/Laattae/.github/blob/main/adr/0053-event-graph-for-cause.md), [0057](https://github.com/Laattae/.github/blob/main/adr/0057-data-warehouse-and-cause-review.md) |
 | 인프라 | GCP 2노드 k3s, Helm 차트 하나, Terraform(GCS state), Tailscale 전용 접속 | [0023](https://github.com/Laattae/.github/blob/main/adr/0023-two-nodes-core-batch.md), [0024](https://github.com/Laattae/.github/blob/main/adr/0024-k3s-helm.md), [0025](https://github.com/Laattae/.github/blob/main/adr/0025-terraform-remote-state-tailscale.md) |

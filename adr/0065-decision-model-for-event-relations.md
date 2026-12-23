@@ -1,6 +1,6 @@
 # 0065. 사건 관계 판정 모델은 후보 검색과 분리해 평가한다
 
-- 상태: 제안. 로컬 실험 완료, 운영 연동은 평가 통과 후 검토
+- 상태: 대체됨 (→ [0066](0066-ask-related-not-follow-up.md)). 후속을 가리는 모델은 기준에 못 미쳐, "관련 있는가"만 묻는 방식으로 바꿨다
 - 날짜: 2026-12-23
 - 범위: lattae-collector, lattae-alert, Infra
 - 관련: [0051 근거 품질](0051-evidence-quality-before-more-sources.md), [0053 사건 그래프](0053-event-graph-for-cause.md), [0057 경로 검수](0057-data-warehouse-and-cause-review.md), [0064 닮음 규칙 기준선](0064-event-relation-rules-not-model.md)

@@ -1,6 +1,6 @@
 # 0070. 레벨 0에 기사별 카드를 저장하고, 기사를 합치는 규칙은 바꾸지 않는다
 
-- 상태: 승인. lattae-alert · lattae-admin에 PR, 배포 전
+- 상태: 승인(lattae-alert#69 · lattae-admin#18 머지, 2026-12-23 배포)
 - 날짜: 2026-12-23
 - 관련: [0053 사건 그래프](0053-event-graph-for-cause.md), [0069 네 레벨](0069-warehouse-levels-and-one-article-one-event.md)
 
