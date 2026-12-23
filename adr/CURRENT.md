@@ -18,6 +18,7 @@ ADR 전체에서 **현재 지켜야 할 것만** 모았다(2026-12-23 기준). �
 - FCM 토픽은 `stock-{code}-p{기준×10}`이다. data 전용 메시지이고 표시는 앱 서비스 워커가 한다. [0010](0010-fcm-topic-push.md) [0063](0063-user-threshold-alerts.md)
 - 첫 알림은 LLM을 기다리지 않는다. 설명은 기본 5초까지만 기다린다. [0044](0044-nearest-and-final-inference.md)
 - 평일 16:10에 하루치 체결로 감지 결과를 다시 확인한다. [0073](0073-check-live-detection-with-daily-ticks.md)
+- 새 Airflow DAG는 일시정지로 등록된다. 배포 뒤 일시정지를 풀었는지 확인한다. [0073](0073-check-live-detection-with-daily-ticks.md)
 
 ## 급변 이유 (lattae-alert)
 
