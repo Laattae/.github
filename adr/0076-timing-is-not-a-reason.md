@@ -1,6 +1,6 @@
 # 0076. 급변 직전에 나왔다는 이유만으로 원인을 확정하지 않는다
 
-- 상태: 제안(lattae-alert#77, 머지 · 배포 전)
+- 상태: 승인(lattae-alert#77 머지, 2026-12-24 17:28 배포). 같은 날 프로젝트를 마치고 서버를 내려 운영 효과는 재지 못했다
 - 날짜: 2026-12-24
 - 범위: lattae-alert(explainer · 사건 그래프 워커 · cause-worker)
 - 관련: [0047 원인 확정](0047-cause-confirmation-and-nightly-correction.md), [0053 사건 그래프](0053-event-graph-for-cause.md), [0067 기사가 말한 이유 우선](0067-prefer-stated-reason-over-model-pick.md)
