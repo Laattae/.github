@@ -83,6 +83,7 @@
 | [0072](0072-separate-warehouse-from-cause-service.md) | 웨어하우스를 구축하는 일과 급변 이유를 찾는 서비스를 나눠 보고, 따로 평가한다 | 승인 | lattae-alert, Infra |
 | [0073](0073-check-live-detection-with-daily-ticks.md) | 하루치 체결을 Spark로 다시 계산해 실시간 급변 감지를 점검한다 | 승인 | lattae-alert |
 | [0074](0074-write-adrs-for-agents.md) | ADR은 에이전트가 읽는 문서로 관리하고, 지금 유효한 규칙은 CURRENT.md에 모은다 | 승인 | 전체 |
+| [0075](0075-learn-from-labels-and-gate-promotion.md) | 모델은 라벨로 다시 배우고, 사람이 확인한 문제에서 이길 때만 바꾼다 | 승인 | lattae-alert, Infra, MLflow |
 
 ## 새 ADR 쓰는 법
 

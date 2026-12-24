@@ -47,6 +47,9 @@ ADR 전체에서 **현재 지켜야 할 것만** 모았다(2026-12-23 기준). �
 
 - 운영 LLM은 배치 노드 CPU의 Ollama `qwen3:4b-instruct` 하나다. 한 번에 한 건만 처리한다. 운영에 GPU는 없다. [0027](0027-llm-on-batch-cpu.md)
 - 모델과 프롬프트는 MLflow 별칭(`champion` 운영, `challenger` 시험)으로 바꾼다. 코드에 박아 바꾸지 않는다. [0029](0029-mlflow-cause-profiles.md)
+- `champion` 교체는 사람이 확인한(gold) 문제의 심사를 통과할 때만 한다. 규칙이나 모델이 단 라벨(silver)로 교체하지 않는다. [0075](0075-learn-from-labels-and-gate-promotion.md)
+- 관계 판정층은 심사를 통과하면 자동으로 바꾸고, Qwen은 사람이 승인해야 바꾼다. [0075](0075-learn-from-labels-and-gate-promotion.md)
+- 판단 뒤에 나온 기사는 채점과 라벨에만 쓴다. 모델 입력과 학습 답안에 넣지 않는다. [0075](0075-learn-from-labels-and-gate-promotion.md)
 - 모델이 스스로 매긴 확신을 정확도로 쓰지 않는다. [0054](0054-cause-inference-history.md)
 - 큰 모델(Qwen4 35B, llama.cpp)은 시험 뒤 내렸다. 다시 켜지 않는다. [0050](0050-retire-llamacpp-challenger.md)
 
