@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>더 많이 맞히기보다 틀린 이유를 덜 붙이게 했다</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="50" font-size="27" fill="#1f2937" font-weight="700" text-anchor="start">더 많이 맞히기보다 틀린 이유를 덜 붙이게 했다</text>
+<svg xmlns="http://www.w3.org/2000/svg" x="86" y="111" width="68" height="68" viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="52" rx="5" fill="#2563eb"/><rect x="15" y="14" width="34" height="9" rx="2" fill="#fff"/><rect x="15" y="29" width="14" height="13" rx="2" fill="#bfdbfe"/><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M35 31h14M35 40h14M16 49h33"/></g></svg>
+<text x="120" y="207" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">기사 · 공시</text>
+<text x="120" y="232" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">같은 일끼리 묶기</text>
+<polyline points="168,145 392,145" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="406" y="111" width="68" height="68" viewBox="0 0 64 64"><g fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16 32 32 14 49M32 32l19-15M32 32l18 17"/></g><circle cx="13" cy="15" r="8" fill="#0d9488"/><circle cx="13" cy="49" r="8" fill="#0d9488"/><circle cx="32" cy="32" r="10" fill="#f59e0b"/><circle cx="51" cy="16" r="7" fill="#0d9488"/><circle cx="51" cy="49" r="7" fill="#dc2626"/></svg>
+<text x="440" y="207" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">사건 잇기</text>
+<text x="440" y="232" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">시간 순서로</text>
+<polyline points="488,145 712,145" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="726" y="111" width="68" height="68" viewBox="0 0 64 64"><rect x="5" y="5" width="54" height="54" rx="9" fill="#f59e0b"/><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 20h26M15 32h19M15 44h12M48 18v28m-6-6 6 6 6-6"/></g></svg>
+<text x="760" y="207" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">후보 추리기</text>
+<text x="760" y="232" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">규칙으로 최대 3개</text>
+<polyline points="808,145 1032,145" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="1046" y="111" width="68" height="68" viewBox="0 0 64 64"><path d="M22 23 18 5c9-1 11 9 11 16h7c0-7 2-17 11-16l-4 19c11 9 10 27 0 33H22C9 47 9 31 22 23Z" fill="#fff" stroke="#202124" stroke-width="3"/><circle cx="25" cy="32" r="2"/><circle cx="39" cy="32" r="2"/><path d="M27 43q5 5 10 0" fill="none" stroke="#202124" stroke-width="2.5"/></svg>
+<text x="1080" y="207" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">AI가 하나 선택</text>
+<text x="1080" y="232" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">&quot;없음&quot;도 고를 수 있다</text>
+<text x="40" y="310" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">같은 급변 10건을 채점한 결과(건)</text>
+<rect x="380" y="297" width="15" height="15" rx="3" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="403" y="310" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">맞음</text>
+<rect x="460" y="297" width="15" height="15" rx="3" fill="#f47230" stroke="#f47230" stroke-width="0"/>
+<text x="483" y="310" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">틀린 이유를 붙임</text>
+<rect x="645" y="297" width="15" height="15" rx="3" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="668" y="310" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">있는 원인을 놓침</text>
+<text x="40" y="352" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">이전 방식</text>
+<rect x="170" y="335" width="493" height="24" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="416.5" y="353" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<rect x="665" y="335" width="394" height="24" rx="0" fill="#f47230" stroke="#f47230" stroke-width="0"/>
+<text x="862" y="353" font-size="16" fill="#1f2937" font-weight="700" text-anchor="middle">4</text>
+<rect x="1061" y="335" width="97" height="24" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="1109.5" y="353" font-size="16" fill="#1f2937" font-weight="700" text-anchor="middle">1</text>
+<polyline points="170,327 170,367" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="40" y="398" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">1차 그래프</text>
+<rect x="170" y="381" width="394" height="24" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="367" y="399" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<rect x="566" y="381" width="592" height="24" rx="0" fill="#f47230" stroke="#f47230" stroke-width="0"/>
+<text x="862" y="399" font-size="16" fill="#1f2937" font-weight="700" text-anchor="middle">6</text>
+<polyline points="170,373 170,413" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="40" y="444" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">2차 그래프</text>
+<rect x="170" y="427" width="790" height="24" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="565" y="445" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">8</text>
+<rect x="962" y="427" width="97" height="24" rx="0" fill="#f47230" stroke="#f47230" stroke-width="0"/>
+<text x="1010.5" y="445" font-size="16" fill="#1f2937" font-weight="700" text-anchor="middle">1</text>
+<rect x="1061" y="427" width="97" height="24" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="1109.5" y="445" font-size="16" fill="#1f2937" font-weight="700" text-anchor="middle">1</text>
+<polyline points="170,419 170,459" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="40" y="488" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">하루치 급변이고 AI가 채점했다. &quot;맞음&quot;에는 원인이 없는 급변에 이유를 붙이지 않은 경우도 든다.</text>
+</svg>

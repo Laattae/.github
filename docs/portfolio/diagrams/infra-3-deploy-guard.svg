@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>배포가 엉키는 네 가지 길을 순서로 막았다</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="50" font-size="27" fill="#1f2937" font-weight="700" text-anchor="start">배포가 엉키는 네 가지 길을 순서로 막았다</text>
+<svg xmlns="http://www.w3.org/2000/svg" x="86" y="131" width="68" height="68" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#24292f"/><g transform="translate(8 8) scale(2)"><path fill="#ffffff" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g></svg>
+<text x="120" y="227" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">main 머지</text>
+<text x="120" y="252" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">배포 원본은 하나</text>
+<polyline points="168,165 312,165" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="326" y="131" width="68" height="68" viewBox="0 0 64 64"><circle cx="22" cy="24" r="15" fill="#fbbc04"/><g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="24" r="5"/></g><path fill="#fbbc04" d="m31 30 26 23-5 6-8-7-6 2-2-7-8-8Z"/></svg>
+<text x="360" y="227" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">잠금 잡기</text>
+<text x="360" y="252" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">한 번에 하나만</text>
+<text x="360" y="274" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">누가 쓰는지 표시</text>
+<polyline points="408,165 552,165" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="566" y="131" width="68" height="68" viewBox="0 0 64 64"><rect x="5" y="10" width="54" height="44" rx="5" fill="#0891b2"/><g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m16 23 9 9-9 9m17 0h14"/></g></svg>
+<text x="600" y="227" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">스크립트 갱신</text>
+<text x="600" y="252" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">고친 내용을</text>
+<text x="600" y="274" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">이번 배포부터</text>
+<polyline points="648,165 792,165" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="806" y="131" width="68" height="68" viewBox="0 0 64 64"><path fill="#34a853" d="M18 4h28l14 28-14 28H18L4 32Z"/><g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m32 12 17 7v14c0 11-17 20-17 20S15 44 15 33V19Z"/><path d="m24 32 6 6 12-13"/></g></svg>
+<text x="840" y="227" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">서버 검사</text>
+<text x="840" y="252" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">손으로 고친</text>
+<text x="840" y="274" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">흔적이면 멈춤</text>
+<polyline points="888,165 1032,165" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="1046" y="131" width="68" height="68" viewBox="0 0 64 64"><path fill="#326ce5" d="m32 3 23 11 6 25-17 21H20L3 39l6-25Z"/><g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="33" r="13"/><circle cx="32" cy="33" r="4"/><path transform="rotate(0 32 33)" d="M32 14v14"/><path transform="rotate(51.42857142857143 32 33)" d="M32 14v14"/><path transform="rotate(102.85714285714286 32 33)" d="M32 14v14"/><path transform="rotate(154.28571428571428 32 33)" d="M32 14v14"/><path transform="rotate(205.71428571428572 32 33)" d="M32 14v14"/><path transform="rotate(257.14285714285717 32 33)" d="M32 14v14"/><path transform="rotate(308.57142857142856 32 33)" d="M32 14v14"/></g></svg>
+<text x="1080" y="227" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">Helm 적용</text>
+<text x="1080" y="252" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">준비될 때까지</text>
+<text x="1080" y="274" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">확인</text>
+<text x="40" y="372" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">막은 문제: 배포 두 개가 동시에 실행 · 옛 스크립트로 배포 · 서버에서 직접 고친 파일 · 배포 중 브랜치 변경</text>
+</svg>

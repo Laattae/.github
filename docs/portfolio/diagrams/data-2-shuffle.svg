@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>섞는 데이터를 먼저 줄여 1억 건 계산을 159초에서 93초로</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="50" font-size="27" fill="#1f2937" font-weight="700" text-anchor="start">섞는 데이터를 먼저 줄여 1억 건 계산을 159초에서 93초로</text>
+<text x="40" y="140" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">전체 시간</text>
+<text x="40" y="177" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">단순한 방식</text>
+<rect x="150" y="160" width="325" height="22" rx="4" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<rect x="150" y="160" width="6" height="22" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="485" y="177" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">159초</text>
+<text x="40" y="219" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">고른 방식</text>
+<rect x="150" y="202" width="190.0943396226415" height="22" rx="4" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<rect x="150" y="202" width="6" height="22" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="350.09433962264154" y="219" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">93초</text>
+<polyline points="150,152 150,234" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="630" y="140" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">셔플한 양</text>
+<text x="630" y="177" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">단순한 방식</text>
+<rect x="740" y="160" width="300" height="22" rx="4" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<rect x="740" y="160" width="6" height="22" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="1050" y="177" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">3,335MB</text>
+<text x="630" y="219" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">고른 방식</text>
+<rect x="740" y="202" width="30.67466266866567" height="22" rx="4" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<rect x="740" y="202" width="6" height="22" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="780.6746626686656" y="219" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">341MB</text>
+<polyline points="740,152 740,234" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="40" y="290" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">급변 다시 계산</text>
+<text x="40" y="327" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">단순한 방식</text>
+<rect x="150" y="310" width="196.22641509433961" height="22" rx="4" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<rect x="150" y="310" width="6" height="22" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="356.2264150943396" y="327" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">96초</text>
+<text x="40" y="369" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">고른 방식</text>
+<rect x="150" y="352" width="65.40880503144655" height="22" rx="4" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<rect x="150" y="352" width="6" height="22" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="225.40880503144655" y="369" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">32초</text>
+<polyline points="150,302 150,384" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="630" y="290" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">1분봉 만들기: 줄지 않았다</text>
+<text x="630" y="327" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">단순한 방식</text>
+<rect x="740" y="310" width="124.81132075471699" height="22" rx="4" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<rect x="740" y="310" width="6" height="22" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="874.811320754717" y="327" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">63초</text>
+<text x="630" y="369" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">고른 방식</text>
+<rect x="740" y="352" width="122.83018867924528" height="22" rx="4" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<rect x="740" y="352" width="6" height="22" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="872.8301886792453" y="369" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">62초</text>
+<polyline points="740,302 740,384" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="40" y="432" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">실제 체결 418만 건을 24번 복제한 1억 37만 건. PC, Spark 3.5.3, 4코어, 3GB. 시간은 두 번 잰 평균.</text>
+</svg>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>"원인 미확인" 대신 두 단계로 말한다</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="50" font-size="27" fill="#1f2937" font-weight="700" text-anchor="start">&quot;원인 미확인&quot; 대신 두 단계로 말한다</text>
+<rect x="330" y="95" width="380" height="280" rx="11" fill="#f6f9fd" stroke="#d5dbe3" stroke-width="1.5"/>
+<text x="352" y="129" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">최근접 추론</text>
+<rect x="780" y="95" width="380" height="280" rx="11" fill="#f6f9fd" stroke="#257de0" stroke-width="2"/>
+<text x="802" y="129" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">최종 추론</text>
+<svg xmlns="http://www.w3.org/2000/svg" x="96" y="176" width="68" height="68" viewBox="0 0 64 64"><rect x="5" y="7" width="54" height="50" rx="7" fill="#e8f0fe"/><g fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m13 44 12-13 9 8 16-20"/><path d="M40 18h11v11"/></g></svg>
+<text x="130" y="272" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">급변 발생</text>
+<text x="130" y="297" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">바로 알린다</text>
+<polyline points="185,210 322,210" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<polyline points="716,210 774,210" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="356" y="160" width="62" height="62" viewBox="0 0 64 64"><g fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16 32 32 14 49M32 32l19-15M32 32l18 17"/></g><circle cx="13" cy="15" r="8" fill="#0d9488"/><circle cx="13" cy="49" r="8" fill="#0d9488"/><circle cx="32" cy="32" r="10" fill="#f59e0b"/><circle cx="51" cy="16" r="7" fill="#0d9488"/><circle cx="51" cy="49" r="7" fill="#dc2626"/></svg>
+<text x="440" y="185" font-size="18" fill="#1f2937" font-weight="400" text-anchor="start">지금 가진 자료 중</text>
+<text x="440" y="213" font-size="18" fill="#1f2937" font-weight="400" text-anchor="start">가장 가까운 이유</text>
+<svg xmlns="http://www.w3.org/2000/svg" x="806" y="160" width="62" height="62" viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="52" rx="5" fill="#2563eb"/><rect x="15" y="14" width="34" height="9" rx="2" fill="#fff"/><rect x="15" y="29" width="14" height="13" rx="2" fill="#bfdbfe"/><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M35 31h14M35 40h14M16 49h33"/></g></svg>
+<text x="890" y="185" font-size="18" fill="#1f2937" font-weight="400" text-anchor="start">그 종목을 직접 다룬</text>
+<text x="890" y="213" font-size="18" fill="#1f2937" font-weight="400" text-anchor="start">공시나 기사로 확인</text>
+<text x="520" y="290" font-size="17" fill="#5b6472" font-weight="400" text-anchor="middle">단계 이름을 늘 함께 보인다</text>
+<text x="520" y="318" font-size="17" fill="#5b6472" font-weight="400" text-anchor="middle">틀릴 수 있음을 숨기지 않는다</text>
+<text x="970" y="290" font-size="17" fill="#5b6472" font-weight="400" text-anchor="middle">첫 이유와 자료가 다르면</text>
+<text x="970" y="318" font-size="17" fill="#5b6472" font-weight="400" text-anchor="middle">&quot;정정&quot;으로 다시 알린다</text>
+<text x="40" y="430" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">자료가 없을 때 이유를 지어내지 않고, 업종 동반이나 수급처럼 계산할 수 있는 사실로 말한다.</text>
+</svg>

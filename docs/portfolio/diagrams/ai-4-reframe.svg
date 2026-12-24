@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>모델이 아니라 질문을 바꿨다</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="50" font-size="27" fill="#1f2937" font-weight="700" text-anchor="start">모델이 아니라 질문을 바꿨다</text>
+<text x="40" y="125" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">&quot;앞 사건의 다음 단계인가?&quot;</text>
+<text x="40" y="162" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">모델에 물었을 때</text>
+<rect x="250" y="145" width="193.2" height="22" rx="4" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<rect x="250" y="145" width="6" height="22" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="453.2" y="162" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">9~24%</text>
+<polyline points="250,137 250,177" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="40" y="230" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">&quot;관련 있는 소식인가?&quot;</text>
+<text x="40" y="267" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">낱말 규칙</text>
+<rect x="250" y="250" width="555.45" height="22" rx="4" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<rect x="250" y="250" width="6" height="22" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="815.45" y="267" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">69%</text>
+<text x="40" y="309" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">모델 그대로</text>
+<rect x="250" y="292" width="684.25" height="22" rx="4" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<rect x="250" y="292" width="6" height="22" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="944.25" y="309" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">85%</text>
+<text x="40" y="351" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">모델 + 작은 판정층</text>
+<rect x="250" y="334" width="796.95" height="22" rx="4" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<rect x="250" y="334" width="6" height="22" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="1056.95" y="351" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">99%</text>
+<polyline points="250,242 250,366" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="40" y="400" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">이은 쌍 중 맞은 비율(정밀도). 두 질문은 표본이 다르다. 첫 막대는 최댓값으로 그렸다.</text>
+<text x="40" y="425" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">관련 쌍을 찾은 비율은 모델 그대로 93%, 판정층 77%다. 라벨은 AI가 달았다.</text>
+</svg>

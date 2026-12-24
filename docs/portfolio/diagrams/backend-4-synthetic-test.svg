@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>운영 경로를 그대로 지나되 사용자에게는 가지 않는 시험</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="50" font-size="27" fill="#1f2937" font-weight="700" text-anchor="start">운영 경로를 그대로 지나되 사용자에게는 가지 않는 시험</text>
+<svg xmlns="http://www.w3.org/2000/svg" x="71" y="126" width="68" height="68" viewBox="0 0 64 64"><rect x="5" y="8" width="54" height="48" rx="5" fill="#475569"/><g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h54M25 20v36m9-26h15m-15 9h15m-15 9h10"/></g></svg>
+<text x="105" y="222" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">어드민</text>
+<text x="105" y="247" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">시험 시작</text>
+<polyline points="153,160 255,160" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="269" y="126" width="68" height="68" viewBox="0 0 64 64"><g fill="none" stroke="#231f20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M25 16v32m4-27 17-9M29 29l17 8m-17 8 17 10"/><circle cx="25" cy="10" r="7"/><circle cx="25" cy="32" r="9"/><circle cx="25" cy="54" r="7"/><circle cx="51" cy="9" r="6"/><circle cx="51" cy="39" r="6"/><circle cx="51" cy="56" r="5"/></g></svg>
+<text x="303" y="222" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">가짜 종목 체결</text>
+<text x="303" y="247" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">매번 새 코드</text>
+<polyline points="351,160 453,160" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="467" y="126" width="68" height="68" viewBox="0 0 64 64"><path fill="#e6526f" d="M24 24c-9-4-12-12-7-17 4-4 11-2 14 1-5-1-10 1-9 5 2 6 12 7 17 13 10 12 5 27-10 29H8l4-7h7c-6-4-7-11-3-16l-8-3 10-7 4-9 5 9Z"/><path fill="#e6526f" d="M37 47c16 4 23-6 19-16-4-9-12-8-14-3 5-2 9 1 8 6-1 5-8 6-14 4Z"/><circle cx="20" cy="27" r="1.7" fill="#fff"/></svg>
+<text x="501" y="222" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">감지</text>
+<text x="501" y="247" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">운영과 같음</text>
+<polyline points="549,160 651,160" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="665" y="126" width="68" height="68" viewBox="0 0 64 64"><path d="M12 4h28l12 12v44H12Z" fill="#7c3aed"/><path d="M40 4v12h12Z" fill="#c4b5fd"/><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 26h24M20 36h24M20 46h15"/></g></svg>
+<text x="699" y="222" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">설명</text>
+<text x="699" y="247" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">운영과 같음</text>
+<polyline points="747,160 849,160" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="863" y="126" width="68" height="68" viewBox="0 0 64 64"><path fill="#8b5cf6" d="M4 27 59 5 42 59 29 38 4 27Z"/><g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m29 38 18-20"/></g></svg>
+<text x="897" y="222" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">발송기</text>
+<text x="897" y="247" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">운영과 같음</text>
+<polyline points="945,160 1047,160" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="1061" y="126" width="68" height="68" viewBox="0 0 64 64"><path fill="#fbbc04" d="M11 46h42l-6-9V25a15 15 0 0 0-30 0v12Zm14 4a7 7 0 0 0 14 0Z"/><circle fill="#fbbc04" cx="32" cy="8" r="4"/></svg>
+<text x="1095" y="222" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">시험 토픽</text>
+<text x="1095" y="247" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">구독자 없음</text>
+<rect x="40" y="300" width="1120" height="62" rx="11" fill="#f6f9fd" stroke="#d5dbe3" stroke-width="1.5"/>
+<text x="600" y="338" font-size="20" fill="#1f2937" font-weight="700" text-anchor="middle">단계마다 시각을 남긴다: 체결 → 감지 → 수신 → 설명 → 저장</text>
+<text x="40" y="402" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">시험 급변은 알림함, 통계, 야간 재분석에서 뺀다. 동시에 1건, 한 시간에 6번까지.</text>
+</svg>

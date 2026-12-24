@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>AI 에이전트가 옛 규칙을 따르지 않게 문서를 바꿨다</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="50" font-size="27" fill="#1f2937" font-weight="700" text-anchor="start">AI 에이전트가 옛 규칙을 따르지 않게 문서를 바꿨다</text>
+<svg xmlns="http://www.w3.org/2000/svg" x="86" y="131" width="68" height="68" viewBox="0 0 64 64"><rect x="7" y="6" width="50" height="52" rx="6" fill="#0891b2"/><path d="M15 14h12v10H15Zm0 13h12v10H15Zm0 13h12v10H15Z" fill="#cffafe"/><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 19h15M34 32h15M34 45h15"/></g></svg>
+<text x="120" y="227" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">CURRENT.md</text>
+<text x="120" y="252" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">지금 유효한 규칙</text>
+<text x="120" y="274" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">한 줄에 하나</text>
+<polyline points="168,165 392,165" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="406" y="131" width="68" height="68" viewBox="0 0 64 64"><path d="M12 4h28l12 12v44H12Z" fill="#7c3aed"/><path d="M40 4v12h12Z" fill="#c4b5fd"/><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 26h24M20 36h24M20 46h15"/></g></svg>
+<text x="440" y="227" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">결정 기록(ADR)</text>
+<text x="440" y="252" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">바뀐 내용은 맨 위</text>
+<text x="440" y="274" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">이유는 여기</text>
+<polyline points="488,165 712,165" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="726" y="131" width="68" height="68" viewBox="0 0 64 64"><rect x="5" y="7" width="54" height="50" rx="7" fill="#e8f0fe"/><g fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m13 44 12-13 9 8 16-20"/><path d="M40 18h11v11"/></g></svg>
+<text x="760" y="227" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">시험 기록</text>
+<text x="760" y="252" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">근거가 필요할 때만</text>
+<text x="760" y="274" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">따로 보관</text>
+<polyline points="808,165 1032,165" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="1046" y="131" width="68" height="68" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#24292f"/><g transform="translate(8 8) scale(2)"><path fill="#ffffff" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g></svg>
+<text x="1080" y="227" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">코드 · 설정값</text>
+<text x="1080" y="252" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">실제 값은 여기</text>
+<text x="1080" y="274" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">다르면 사람에게 알림</text>
+<text x="40" y="385" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">에이전트가 읽는 순서. 서비스 레포 6곳의 안내 파일이 CURRENT.md를 가리킨다. 효과(정확도)는 아직 재지 않았다.</text>
+</svg>

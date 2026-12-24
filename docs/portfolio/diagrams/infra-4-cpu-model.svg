@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>GPU 없는 서버에서 관계 모델을 돌리는 방법</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="50" font-size="27" fill="#1f2937" font-weight="700" text-anchor="start">GPU 없는 서버에서 관계 모델을 돌리는 방법</text>
+<text x="40" y="130" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">기사 한 쌍을 판단하는 시간</text>
+<text x="40" y="167" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">CPU가 BF16을 흉내</text>
+<rect x="230" y="150" width="790" height="22" rx="4" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<rect x="230" y="150" width="6" height="22" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="1030" y="167" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">71~139초</text>
+<text x="40" y="209" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">곱할 때만 FP32(PC)</text>
+<rect x="230" y="192" width="60.24460431654676" height="22" rx="4" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<rect x="230" y="192" width="6" height="22" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="300.24460431654677" y="209" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">10.6초</text>
+<text x="40" y="251" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">운영 서버</text>
+<rect x="230" y="234" width="60.24460431654676" height="22" rx="4" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<rect x="230" y="234" width="6" height="22" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="300.24460431654677" y="251" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">10.4~10.6초</text>
+<polyline points="230,142 230,266" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="40" y="320" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">하루에 묻는 기사 쌍</text>
+<text x="40" y="357" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">후보 전부</text>
+<rect x="230" y="340" width="790" height="22" rx="4" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<rect x="230" y="340" width="6" height="22" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="1030" y="357" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">3,163쌍</text>
+<text x="40" y="399" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">끊겼을 법한 쌍만</text>
+<rect x="230" y="382" width="53.69901991779956" height="22" rx="4" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<rect x="230" y="382" width="6" height="22" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="293.69901991779955" y="399" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">215쌍</text>
+<polyline points="230,332 230,414" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="40" y="456" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">d3.1-nano. 첫 막대는 최댓값 139초로 그렸다. 메모리는 PC 3.9GB, 운영 4,370MiB(상한 5Gi).</text>
+</svg>
