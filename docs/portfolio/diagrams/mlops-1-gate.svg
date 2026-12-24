@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>이길 때만 모델이 바뀐다</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="50" font-size="27" fill="#1f2937" font-weight="700" text-anchor="start">이길 때만 모델이 바뀐다</text>
+<svg xmlns="http://www.w3.org/2000/svg" x="86" y="116" width="68" height="68" viewBox="0 0 64 64"><rect x="8" y="6" width="48" height="52" rx="5" fill="#2563eb"/><rect x="15" y="14" width="34" height="9" rx="2" fill="#fff"/><rect x="15" y="29" width="14" height="13" rx="2" fill="#bfdbfe"/><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M35 31h14M35 40h14M16 49h33"/></g></svg>
+<text x="120" y="212" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">정답 모으기</text>
+<text x="120" y="237" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">사후 기사 · 사람 검수</text>
+<text x="120" y="259" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">매일 04:30</text>
+<polyline points="168,150 312,150" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="326" y="116" width="68" height="68" viewBox="0 0 64 64"><path fill="#017cee" d="M32 31 8 7C0 25 14 41 32 31Z"/><path fill="#00ad46" d="M33 32 57 8C39 0 23 14 33 32Z"/><path fill="#e43921" d="m32 33 24 24c8-18-6-34-24-24Z"/><path fill="#f4b400" d="M31 32 7 56c18 8 34-6 24-24Z"/><circle cx="32" cy="32" r="4" fill="#0f172a"/></svg>
+<text x="360" y="212" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">다시 배우기</text>
+<text x="360" y="237" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">토요일 10:00</text>
+<polyline points="408,150 552,150" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="566" y="116" width="68" height="68" viewBox="0 0 64 64"><rect x="5" y="5" width="54" height="54" rx="9" fill="#f59e0b"/><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 20h26M15 32h19M15 44h12M48 18v28m-6-6 6 6 6-6"/></g></svg>
+<text x="600" y="212" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">심사</text>
+<text x="600" y="237" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">사람이 확인한 문제로만</text>
+<polyline points="648,150 792,150" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="806" y="116" width="68" height="68" viewBox="0 0 64 64"><circle cx="22" cy="24" r="15" fill="#fbbc04"/><g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="24" r="5"/></g><path fill="#fbbc04" d="m31 30 26 23-5 6-8-7-6 2-2-7-8-8Z"/></svg>
+<text x="840" y="212" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">champion 교체</text>
+<text x="840" y="237" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">재배포 없음</text>
+<polyline points="888,150 1032,150" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)"/>
+<svg xmlns="http://www.w3.org/2000/svg" x="1046" y="116" width="68" height="68" viewBox="0 0 64 64"><path d="M12 4h28l12 12v44H12Z" fill="#7c3aed"/><path d="M40 4v12h12Z" fill="#c4b5fd"/><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 26h24M20 36h24M20 46h15"/></g></svg>
+<text x="1080" y="212" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">점검</text>
+<text x="1080" y="237" font-size="16" fill="#5b6472" font-weight="400" text-anchor="middle">평일 19:40</text>
+<rect x="40" y="310" width="540" height="180" rx="11" fill="#f6f9fd" stroke="#d5dbe3" stroke-width="1.5"/>
+<text x="62" y="344" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">심사를 통과하려면</text>
+<text x="62" y="380" font-size="17" fill="#1f2937" font-weight="400" text-anchor="start">· 사람이 확인한 문제 100개 이상</text>
+<text x="62" y="412" font-size="17" fill="#1f2937" font-weight="400" text-anchor="start">· 우연이 아닌 차이로 이김 (p &lt; 0.05)</text>
+<text x="62" y="444" font-size="17" fill="#1f2937" font-weight="400" text-anchor="start">· 유형별 정확도가 떨어지지 않음</text>
+<rect x="620" y="310" width="540" height="180" rx="11" fill="#f6f9fd" stroke="#d5dbe3" stroke-width="1.5"/>
+<text x="642" y="344" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">그렇지 않으면</text>
+<text x="642" y="380" font-size="17" fill="#1f2937" font-weight="400" text-anchor="start">· 떨어지면: 지금 모델을 그대로 쓴다</text>
+<text x="642" y="412" font-size="17" fill="#1f2937" font-weight="400" text-anchor="start">· 바꾼 뒤 정밀도 95% 아래: 직전 버전으로</text>
+<text x="642" y="444" font-size="17" fill="#1f2937" font-weight="400" text-anchor="start">· LLM은 통과해도 사람이 승인한다</text>
+<text x="40" y="530" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">2026-12-24 배포. 정기 실행은 아직 돌지 않았고, 사람이 확인한 문제는 0개다.</text>
+</svg>

@@ -1,6 +1,6 @@
 # 0075. 모델은 라벨로 다시 배우고, 사람이 확인한 문제에서 이길 때만 바꾼다
 
-- 상태: 승인. lattae-alert#76 · Infra#54 머지 전
+- 상태: 승인. lattae-alert#76 · Infra#54 머지, 2026-12-24 배포. 새 DAG 네 개는 일시정지 상태로 등록됐다
 - 날짜: 2026-12-24
 - 범위: lattae-alert, Infra, MLflow
 - 관련: [0029 MLflow 별칭](0029-mlflow-cause-profiles.md), [0057 검수](0057-data-warehouse-and-cause-review.md), [0066 관계 모델](0066-ask-related-not-follow-up.md)
@@ -41,6 +41,7 @@
 
 ## 결과
 
+- 새로 배운 판정층과 Qwen은 둘 다 운영 것보다 낫다는 증거가 없어 **교체하지 않았다.** Qwen은 거절을 잘하게 됐지만 진짜 이유를 고르는 비율은 거의 같다.
 - 감수한 것: gold가 모일 때까지 아무 모델도 자동으로 바뀌지 않는다. 지금 gold는 0건이다.
 - 해야 할 일: 급변 검수와 기사 관계 검수로 gold를 100건씩 모은다. 관계 검수는 화면이 없어 CSV로 한다.
 - 시험 과정과 수치: [evidence/0075](evidence/0075-learning-loop.md)

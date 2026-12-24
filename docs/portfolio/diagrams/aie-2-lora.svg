@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>학습한 모델은 거절을 배웠지만, 진짜 이유는 더 찾지 못했다</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="50" font-size="27" fill="#1f2937" font-weight="700" text-anchor="start">학습한 모델은 거절을 배웠지만, 진짜 이유는 더 찾지 못했다</text>
+<text x="40" y="140" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">이유가 없을 때 고르지 않음</text>
+<text x="40" y="177" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">운영 모델</text>
+<rect x="150" y="160" width="104.66101694915254" height="22" rx="4" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<rect x="150" y="160" width="6" height="22" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="264.66101694915255" y="177" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">19/59</text>
+<text x="40" y="219" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">학습한 모델</text>
+<rect x="150" y="202" width="258.89830508474574" height="22" rx="4" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<rect x="150" y="202" width="6" height="22" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="418.89830508474574" y="219" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">47/59</text>
+<polyline points="150,152 150,234" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="630" y="140" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">이유가 있을 때 맞게 고름</text>
+<text x="630" y="177" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">운영 모델</text>
+<rect x="740" y="160" width="105" height="22" rx="4" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<rect x="740" y="160" width="6" height="22" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="855" y="177" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">7/21</text>
+<text x="630" y="219" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">학습한 모델</text>
+<rect x="740" y="202" width="120" height="22" rx="4" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<rect x="740" y="202" width="6" height="22" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="870" y="219" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">8/21</text>
+<polyline points="740,152 740,234" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="40" y="290" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">실제 운영 문제 10건</text>
+<text x="40" y="327" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">운영 모델</text>
+<rect x="150" y="310" width="162.5" height="22" rx="4" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<rect x="150" y="310" width="6" height="22" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="322.5" y="327" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">5/10</text>
+<text x="40" y="369" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">학습한 모델</text>
+<rect x="150" y="352" width="130" height="22" rx="4" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<rect x="150" y="352" width="6" height="22" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="290" y="369" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">4/10</text>
+<polyline points="150,302 150,384" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="630" y="330" font-size="24" fill="#1f2937" font-weight="700" text-anchor="start">배포하지 않았다</text>
+<text x="630" y="362" font-size="17" fill="#5b6472" font-weight="400" text-anchor="start">합계는 26개에서 55개로 늘었지만,</text>
+<text x="630" y="387" font-size="17" fill="#5b6472" font-weight="400" text-anchor="start">모두 &quot;없음&quot;이라고 답해도 59개를 맞히는 시험이다.</text>
+<text x="40" y="440" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">위: 2022년 기사로 만든 80문제, 정답은 단어 겹침으로 자동 표시. 아래: 정답을 AI가 달았다.</text>
+</svg>

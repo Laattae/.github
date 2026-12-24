@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><title>교체 대기의 원인 두 가지를 찾아 줄였다</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#64748b"/></marker></defs><rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="50" font-size="27" fill="#1f2937" font-weight="700" text-anchor="start">교체 대기의 원인 두 가지를 찾아 줄였다</text>
+<rect x="40" y="90" width="540" height="130" rx="11" fill="#f6f9fd" stroke="#d5dbe3" stroke-width="1.5"/>
+<text x="62" y="124" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">워커가 종료 신호를 무시했다</text>
+<text x="62" y="170" font-size="17" fill="#1f2937" font-weight="400" text-anchor="start">매번 30초를 기다린 뒤 강제 종료 → 신호 처리기 추가</text>
+<rect x="620" y="90" width="540" height="130" rx="11" fill="#f6f9fd" stroke="#d5dbe3" stroke-width="1.5"/>
+<text x="642" y="124" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">관계없는 변경에도 Airflow가 다시 떴다</text>
+<text x="642" y="170" font-size="17" fill="#1f2937" font-weight="400" text-anchor="start">환경 변수에 있던 이미지 이름 → 설정 파일로 분리</text>
+<text x="40" y="275" font-size="19" fill="#1f2937" font-weight="700" text-anchor="start">새 버전으로 바뀌기를 기다리는 시간(중앙값)</text>
+<text x="40" y="312" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">고치기 전</text>
+<rect x="170" y="295" width="885" height="22" rx="4" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<rect x="170" y="295" width="6" height="22" rx="0" fill="#a3adba" stroke="#a3adba" stroke-width="0"/>
+<text x="1065" y="312" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">149초</text>
+<text x="40" y="354" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">고친 뒤</text>
+<rect x="170" y="337" width="564.261744966443" height="22" rx="4" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<rect x="170" y="337" width="6" height="22" rx="0" fill="#257de0" stroke="#257de0" stroke-width="0"/>
+<text x="744.261744966443" y="354" font-size="17" fill="#1f2937" font-weight="700" text-anchor="start">95초</text>
+<polyline points="170,287 170,369" fill="none" stroke="#c6cdd6" stroke-width="1"/>
+<text x="40" y="412" font-size="16" fill="#5b6472" font-weight="400" text-anchor="start">알림 코드가 바뀐 성공 배포만 비교. 전: 12/21 6회, 뒤: 12/21 밤~12/24 16회. 배포 전체 시간이 아니다.</text>
+</svg>
