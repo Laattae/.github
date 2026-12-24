@@ -24,6 +24,10 @@ ADR 전체에서 **현재 지켜야 할 것만** 모았다(2026-12-23 기준). �
 
 - 단계는 둘이다. **최근접 추론**(UNCONFIRMED · PARTIAL)과 **최종 추론**(CONFIRMED). 화면과 알림에 단계를 늘 밝힌다. [0044](0044-nearest-and-final-inference.md)
 - 최종 추론은 그 종목을 직접 다룬 공시나 기사로만 한다. 공시는 허용한 종류만, 자료는 급변 전에 나온 것만 쓴다. [0047](0047-cause-confirmation-and-nightly-correction.md) [0061](0061-evidence-rss-inference-only.md)
+- 아래 세 줄은 lattae-alert#77이 배포된 뒤부터 유효하다. [0076](0076-timing-is-not-a-reason.md)
+  - 기사는 제목이 같은 방향의 주가 움직임을 말할 때만 확정한다. 급변 직전에 나왔다는 것은 이유가 아니다.
+  - 사건 그래프는 확정된 급변도 판단한다. 규칙의 확정은 다른 기사가 이유를 직접 말했을 때만 푸시 없이 최근접 추론으로 바꾼다.
+  - 09:00 전에 나온 기사는 오늘 움직임의 이유를 말한 것으로 세지 않는다.
 - 사건 그래프가 고른 이유는 늘 최근접 추론이다. 대상은 하루 3% 이상 급변이다. [0053](0053-event-graph-for-cause.md)
 - 후보는 규칙이 추리고 Qwen은 그 안에서 하나를 고르거나 고르지 않는다. 후보가 없으면 부르지 않는다. [0053](0053-event-graph-for-cause.md) [0054](0054-cause-inference-history.md)
 - 기사가 이유를 직접 말하면 Qwen의 선택보다 앞세운다. [0067](0067-prefer-stated-reason-over-model-pick.md)
